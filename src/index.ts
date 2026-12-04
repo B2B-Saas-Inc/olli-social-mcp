@@ -31,10 +31,16 @@ import { registerContentConfigTools } from './tools/content_config.js'
 // process.stdout directly, so send every library's console logging to stderr.
 console.log = console.info = console.debug = console.error
 
-const server = new McpServer({
-  name: 'olli',
-  version: '0.3.0',
-})
+const server = new McpServer(
+  {
+    name: 'olli',
+    version: '0.3.0',
+  },
+  // zod builds one issue for every invalid element, so one oversized call can
+  // stall the server (GHSA-mrhx-c7xc-m3w5). The SDK counts array elements and
+  // object members in a call's arguments and rejects it before zod runs.
+  { maxToolInputElements: 10_000 },
+)
 
 const client = new OlliClient()
 
