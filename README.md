@@ -37,6 +37,10 @@ Generate an API key in your Olli Social profile settings under **API Keys**.
 | `OLLI_MCP_POSTHOG_KEY` | No | The project token of Olli Social's PostHog project |
 | `OLLI_MCP_POSTHOG_HOST` | No | `https://us.i.posthog.com` |
 
+## Limits
+
+One tool call can carry at most 10,000 list items and object fields in its arguments, counted together. A larger call is rejected before any request is made to the Olli API.
+
 ## Local files
 
 `upload_workspace_logo` reads the image your agent names from your computer and uploads it as the workspace logo, which anyone with its URL can view. It accepts only files that start like a PNG, JPEG, GIF or WebP image, up to 5 MB.
