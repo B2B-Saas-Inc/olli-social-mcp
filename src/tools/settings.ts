@@ -5,7 +5,7 @@ import type { OlliClient } from '../client.js'
 export function registerSettingsTools(server: McpServer, client: OlliClient) {
   server.tool(
     'get_profile',
-    'Get the current user profile (display name, email, timezone, etc.)',
+    'Get the current user profile (display name, email, job title, personal AI instructions, etc.)',
     {},
     async () => {
       const data = await client.get('/profile')
@@ -13,14 +13,25 @@ export function registerSettingsTools(server: McpServer, client: OlliClient) {
     },
   )
 
-  server.tool(
+  server.registerTool(
     'update_profile',
-    'Update the current user profile settings',
     {
-      display_name: z.string().optional().describe('Display name'),
-      bio: z.string().optional().describe('Bio/about text'),
-      timezone: z.string().optional().describe('IANA timezone (e.g., America/New_York)'),
-      avatar_url: z.string().url().optional().describe('Profile image URL'),
+      description:
+        "Update the current user's own profile. Only the fields you send change; send an empty string to clear job_title or ai_instructions.",
+      inputSchema: z
+        .object({
+          display_name: z.string().optional().describe('Display name (up to 100 characters)'),
+          job_title: z.string().max(100).optional().describe('Job title, which the AI uses when writing (up to 100 characters)'),
+          ai_instructions: z
+            .string()
+            .max(5000)
+            .optional()
+            .describe(
+              'Personal AI instructions followed when generating content for this user, on top of the workspace settings (up to 5000 characters). Replaces the stored text.',
+            ),
+          photo_url: z.string().url().optional().describe('Profile image URL'),
+        })
+        .strict(),
     },
     async (params) => {
       const data = await client.patch('/profile', { user: params })
