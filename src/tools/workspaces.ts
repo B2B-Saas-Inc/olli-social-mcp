@@ -65,7 +65,7 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
           settings: workspaceSettings
             .optional()
             .describe(
-              'AI writing settings. This replaces all stored settings, so a key you leave out is erased. To keep a value, read it with get_workspace and send it back.',
+              'AI writing settings. Only the keys you send change; the others stay stored. A list replaces the stored list, so to add or remove an item, read it with get_workspace and send the whole list. Send an empty string or empty array to clear that key.',
             ),
         })
         .strict(),
