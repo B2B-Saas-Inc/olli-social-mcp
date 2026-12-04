@@ -2,7 +2,7 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Build a TypeScript MCP server (`@olli/mcp-server`) that wraps the olli.social REST API, enabling LLMs to manage a user's social presence via an API key.
+**Goal:** Build a TypeScript MCP server (`@olli/mcp-server`) that wraps the ollisocial.com REST API, enabling LLMs to manage a user's social presence via an API key.
 
 **Architecture:** Standalone npm package with stdio transport. An `OlliClient` class wraps all HTTP calls. Twelve tool files register named MCP tools against the server instance in `index.ts`.
 
@@ -33,7 +33,7 @@ Create `package.json`:
 {
   "name": "@olli/mcp-server",
   "version": "0.1.0",
-  "description": "MCP server for olli.social",
+  "description": "MCP server for ollisocial.com",
   "type": "module",
   "bin": {
     "olli-mcp": "./dist/index.js"
@@ -84,7 +84,7 @@ Create `package.json`:
 
 ```
 OLLI_API_KEY=olli_sk_your_key_here
-OLLI_BASE_URL=https://api.olli.social/v1
+OLLI_BASE_URL=https://api.ollisocial.com/v1
 ```
 
 **Step 4: Create .gitignore**
@@ -152,7 +152,7 @@ export class OlliClient {
     }
     this.apiKey = key
     this.baseUrl =
-      process.env.OLLI_BASE_URL ?? 'https://api.olli.social/v1'
+      process.env.OLLI_BASE_URL ?? 'https://api.ollisocial.com/v1'
   }
 
   private async request<T>(
@@ -1288,7 +1288,7 @@ git commit -m "feat: wire all tools into MCP server entry point"
 ````markdown
 # @olli/mcp-server
 
-MCP server for [olli.social](https://olli.social) — lets LLMs manage your social presence via API key.
+MCP server for [ollisocial.com](https://ollisocial.com) — lets LLMs manage your social presence via API key.
 
 ## Installation
 
@@ -1306,14 +1306,14 @@ MCP server for [olli.social](https://olli.social) — lets LLMs manage your soci
 }
 ```
 
-Generate an API key in your olli.social profile settings under **API Keys**.
+Generate an API key in your ollisocial.com profile settings under **API Keys**.
 
 ## Configuration
 
 | Variable | Required | Default |
 |---|---|---|
 | `OLLI_API_KEY` | Yes | — |
-| `OLLI_BASE_URL` | No | `https://api.olli.social/v1` |
+| `OLLI_BASE_URL` | No | `https://api.ollisocial.com/v1` |
 
 ## Tools (30)
 

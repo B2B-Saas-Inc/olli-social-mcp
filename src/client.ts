@@ -11,7 +11,7 @@ export class OlliClient {
       process.exit(1)
     }
     this.apiKey = key
-    this.baseUrl = (process.env.OLLI_BASE_URL ?? 'https://api.olli.social/v1').replace(/\/$/, '')
+    this.baseUrl = (process.env.OLLI_BASE_URL ?? 'https://api.ollisocial.com/v1').replace(/\/$/, '')
   }
 
   private async request<T>(
