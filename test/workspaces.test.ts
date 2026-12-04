@@ -82,6 +82,23 @@ test('update_workspace sends the permitted parameters under workspace', async (t
   assert.deepEqual(requests, [{ method: 'PATCH', pathname: '/v1/workspaces/olli-demo', body: { workspace } }])
 })
 
+// The API changes only the settings keys it receives, and an empty value clears
+// one, so the tool must neither fill in missing keys nor strip empty ones.
+test('update_workspace sends only the settings keys given, empty values included', async (t) => {
+  const { mcp, requests } = await connect(t)
+  const updates = [{ ai_instructions: '' }, { brand_block_list: [] }, { common_misspellings: [] }]
+
+  for (const settings of updates) {
+    const result = await mcp.callTool({ name: 'update_workspace', arguments: { workspace_id: 'olli-demo', settings } })
+    assert.ok(!result.isError, JSON.stringify(result.content))
+  }
+
+  assert.deepEqual(
+    requests.map((request) => request.body),
+    updates.map((settings) => ({ workspace: { settings } })),
+  )
+})
+
 test('update_workspace rejects input the API would drop, without sending a request', async (t) => {
   const { mcp, requests } = await connect(t)
   const dropped = {
