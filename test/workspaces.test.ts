@@ -20,7 +20,7 @@ interface JsonSchema {
 
 /** workspace_update_params, less logo_attachment: a file this server cannot upload. */
 const PERMITTED = ['company_size', 'description', 'domain', 'industry', 'name', 'settings']
-const PERMITTED_SETTINGS = ['ai_instructions', 'brand_block_list', 'common_misspellings']
+const PERMITTED_SETTINGS = ['ai_instructions', 'brand_block_list', 'brand_voice', 'common_misspellings']
 const PERMITTED_MISSPELLING = ['correct', 'wrong']
 
 async function connect(t: TestContext) {
@@ -68,6 +68,7 @@ test('update_workspace sends the permitted parameters under workspace', async (t
     company_size: '11-50',
     settings: {
       ai_instructions: 'Write in plain English.',
+      brand_voice: 'Friendly and direct.',
       common_misspellings: [{ wrong: 'Oli', correct: 'olli' }],
       brand_block_list: ['synergy'],
     },
@@ -86,7 +87,7 @@ test('update_workspace sends the permitted parameters under workspace', async (t
 // one, so the tool must neither fill in missing keys nor strip empty ones.
 test('update_workspace sends only the settings keys given, empty values included', async (t) => {
   const { mcp, requests } = await connect(t)
-  const updates = [{ ai_instructions: '' }, { brand_block_list: [] }, { common_misspellings: [] }]
+  const updates = [{ ai_instructions: '' }, { brand_voice: '' }, { brand_block_list: [] }, { common_misspellings: [] }]
 
   for (const settings of updates) {
     const result = await mcp.callTool({ name: 'update_workspace', arguments: { workspace_id: 'olli-demo', settings } })
@@ -104,7 +105,7 @@ test('update_workspace rejects input the API would drop, without sending a reque
   const dropped = {
     website_url: { website_url: 'https://example.com' },
     brand_voice: { brand_voice: 'Friendly' },
-    'settings.brand_voice': { settings: { brand_voice: 'Friendly' } },
+    'settings.default_member_role': { settings: { default_member_role: 'admin' } },
     'settings.common_misspellings[].note': {
       settings: { common_misspellings: [{ wrong: 'Oli', correct: 'olli', note: 'x' }] },
     },

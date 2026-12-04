@@ -6,6 +6,7 @@ import type { OlliClient } from '../client.js'
 const workspaceSettings = z
   .object({
     ai_instructions: z.string().optional().describe('Company instructions the AI follows when writing content'),
+    brand_voice: z.string().optional().describe('Brand voice guidelines for the AI assistant'),
     common_misspellings: z
       .array(z.object({ wrong: z.string(), correct: z.string() }).strict())
       .optional()
