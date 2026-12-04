@@ -37,6 +37,10 @@ Generate an API key in your olli.social profile settings under **API Keys**.
 | `OLLI_MCP_POSTHOG_KEY` | No | The project token of Olli Social's PostHog project |
 | `OLLI_MCP_POSTHOG_HOST` | No | `https://us.i.posthog.com` |
 
+## Local files
+
+`upload_workspace_logo` reads the image your agent names from your computer and uploads it as the workspace logo, which anyone with its URL can view. It accepts only files that start like a PNG, JPEG, GIF or WebP image, up to 5 MB.
+
 ## Analytics
 
 The server sends usage events to [PostHog](https://posthog.com/docs/mcp-analytics) so we can see which tools are used, which fail, and what is missing. Analytics are on by default. To turn them off, add this to the `env` block of your client config:
@@ -90,7 +94,7 @@ While analytics are on:
 
 | Category | Tools |
 |---|---|
-| Workspaces | `list_workspaces`, `get_workspace`, `update_workspace`, `list_memberships`, `update_membership`, `remove_membership`, `list_invitations`, `create_invitation`, `delete_invitation`, `get_feature_flags`, `get_plan_features` |
+| Workspaces | `list_workspaces`, `get_workspace`, `update_workspace`, `upload_workspace_logo`, `list_memberships`, `update_membership`, `remove_membership`, `list_invitations`, `create_invitation`, `delete_invitation`, `get_feature_flags`, `get_plan_features` |
 | Campaigns | `list_campaigns`, `get_campaign`, `create_campaign`, `update_campaign`, `delete_campaign` |
 | Drafts | `list_drafts`, `get_draft`, `create_draft`, `update_draft`, `delete_draft`, `publish_draft`, `schedule_draft` |
 | Calendar | `list_calendar_events`, `get_calendar_event`, `create_calendar_event`, `update_calendar_event`, `delete_calendar_event` |

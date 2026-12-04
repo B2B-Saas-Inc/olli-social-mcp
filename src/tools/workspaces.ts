@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import type { OlliClient } from '../client.js'
+import { readImageFile } from '../image-file.js'
 
 /** The settings keys that PATCH /v1/workspaces/:id permits. */
 const workspaceSettings = z
@@ -51,7 +52,7 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
     'update_workspace',
     {
       description:
-        'Update a workspace profile (name, description, domain, industry, company size) and its AI writing settings. Requires workspace admin, a plan with API access, and a current subscription.',
+        'Update a workspace profile (name, description, domain, industry, company size) and its AI writing settings. To change the logo, use upload_workspace_logo. Requires workspace admin, a plan with API access, and a current subscription.',
       inputSchema: z
         .object({
           workspace_id: z.string().describe('Workspace slug or UUID'),
@@ -60,7 +61,9 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
           domain: z
             .string()
             .optional()
-            .describe('Workspace domain, e.g. example.com. Changing it clears domain verification.'),
+            .describe(
+              'Workspace domain, e.g. example.com. Changing it clears domain verification; verify it again with create_domain_verification.',
+            ),
           industry: z.string().optional(),
           company_size: z.string().optional(),
           settings: workspaceSettings
@@ -73,6 +76,29 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
     },
     async ({ workspace_id, ...params }) => {
       const data = await client.patch(`/workspaces/${workspace_id}`, { workspace: params })
+      return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
+    },
+  )
+
+  // The logo goes in its own multipart request: multipart cannot express the
+  // empty lists that clear a setting, so it is not part of update_workspace.
+  server.registerTool(
+    'upload_workspace_logo',
+    {
+      description:
+        'Set or replace the workspace logo with an image file on this computer: PNG, JPEG, GIF or WebP, up to 5 MB. Anyone with the logo URL can view it. Requires workspace admin, a plan with API access, and a current subscription.',
+      inputSchema: z
+        .object({
+          workspace_id: z.string().describe('Workspace slug or UUID'),
+          file_path: z.string().describe('Absolute path of the image file'),
+        })
+        .strict(),
+    },
+    async ({ workspace_id, file_path }) => {
+      const { bytes, type, extension } = await readImageFile(file_path)
+      const form = new FormData()
+      form.append('workspace[logo_attachment]', new Blob([bytes], { type }), `logo.${extension}`)
+      const data = await client.patchForm(`/workspaces/${workspace_id}`, form)
       return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
     },
   )
@@ -198,18 +224,17 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
 
   // -- Domain Verification --
 
-  server.tool(
+  // The API verifies the workspace's stored domain and ignores any other, so
+  // this takes no domain. Strict, so that passing one fails instead.
+  server.registerTool(
     'create_domain_verification',
-    'Start domain verification for a workspace (generates DNS/meta tag verification record)',
     {
-      workspace_id: z.string().describe('Workspace slug or UUID'),
-      domain: z.string().describe('Domain to verify (e.g., example.com)'),
+      description:
+        "Get the DNS TXT record value that verifies the workspace's domain. Set the domain first with update_workspace, add the record, then call verify_domain.",
+      inputSchema: z.object({ workspace_id: z.string().describe('Workspace slug or UUID') }).strict(),
     },
-    async ({ workspace_id, domain }) => {
-      const data = await client.post(
-        `/workspaces/${workspace_id}/domain_verification`,
-        { domain },
-      )
+    async ({ workspace_id }) => {
+      const data = await client.post(`/workspaces/${workspace_id}/domain_verification`, {})
       return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
     },
   )
@@ -230,7 +255,7 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'verify_domain',
-    'Trigger domain verification check (after DNS/meta tag has been set up)',
+    'Check the DNS TXT record and mark the domain verified (after create_domain_verification)',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
     },
