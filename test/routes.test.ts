@@ -8,6 +8,7 @@
 
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
@@ -16,6 +17,9 @@ import { OlliClient } from '../src/client.js'
 
 /** Prefix of every made-up ID, so a literal path segment never passes as an ID. */
 const ID_PREFIX = 'p-'
+
+/** A real file for tools that read one. */
+const IMAGE_FILE = fileURLToPath(new URL('./fixtures/logo.png', import.meta.url))
 
 interface JsonSchema {
   type?: string
@@ -49,6 +53,7 @@ function isRouted(method: string, pathname: string): boolean {
 
 function sample(schema: JsonSchema, name: string): unknown {
   if (schema.enum) return schema.enum[0]
+  if (name === 'file_path') return IMAGE_FILE
   switch (schema.type) {
     case 'integer':
     case 'number':

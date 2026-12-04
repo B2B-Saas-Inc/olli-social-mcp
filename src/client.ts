@@ -21,15 +21,17 @@ export class OlliClient {
     signal?: AbortSignal,
   ): Promise<T> {
     const url = `${this.baseUrl}${path}`
+    // fetch writes the multipart Content-Type itself, with the boundary.
+    const form = body instanceof FormData
     let response: Response
     try {
       response = await fetch(url, {
         method,
         headers: {
-          'Content-Type': 'application/json',
+          ...(form ? {} : { 'Content-Type': 'application/json' }),
           'X-API-Key': this.apiKey,
         },
-        body: body !== undefined ? JSON.stringify(body) : undefined,
+        body: form ? body : body !== undefined ? JSON.stringify(body) : undefined,
         signal,
       })
     } catch (err) {
@@ -69,5 +71,6 @@ export class OlliClient {
   get<T>(path: string) { return this.request<T>('GET', path) }
   post<T>(path: string, body: unknown) { return this.request<T>('POST', path, body) }
   patch<T>(path: string, body: unknown) { return this.request<T>('PATCH', path, body) }
+  patchForm<T>(path: string, form: FormData) { return this.request<T>('PATCH', path, form) }
   delete<T = void>(path: string) { return this.request<T>('DELETE', path) }
 }
