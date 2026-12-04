@@ -1,6 +1,6 @@
 # @b2b-saas-inc/olli-mcp-server
 
-MCP server for [olli.social](https://olli.social) — lets LLMs manage your social presence via API key.
+MCP server for [Olli Social](https://ollisocial.com) — lets LLMs manage your social presence via API key.
 
 The server collects usage analytics. [Analytics](#analytics) lists what is sent and how to turn it off.
 
@@ -24,14 +24,14 @@ Add to your Claude Desktop (or other MCP client) config:
 }
 ```
 
-Generate an API key in your olli.social profile settings under **API Keys**.
+Generate an API key in your Olli Social profile settings under **API Keys**.
 
 ## Configuration
 
 | Variable | Required | Default |
 |---|---|---|
 | `OLLI_API_KEY` | Yes | — |
-| `OLLI_BASE_URL` | No | `https://api.olli.social/v1` |
+| `OLLI_BASE_URL` | No | `https://api.ollisocial.com/v1` |
 | `OLLI_MCP_ANALYTICS` | No | On. Set to `false` to turn analytics off. |
 | `DO_NOT_TRACK` | No | Unset. Set to `1` to turn analytics off. |
 | `OLLI_MCP_POSTHOG_KEY` | No | The project token of Olli Social's PostHog project |

@@ -5,7 +5,7 @@
 
 ## Overview
 
-A standalone TypeScript MCP server (`@olli/mcp-server`) that wraps the olli.social REST API, allowing LLMs (Claude Desktop, Cursor, etc.) to manage a user's social presence using an olli.social API key.
+A standalone TypeScript MCP server (`@olli/mcp-server`) that wraps the ollisocial.com REST API, allowing LLMs (Claude Desktop, Cursor, etc.) to manage a user's social presence using an ollisocial.com API key.
 
 ## Repo
 
@@ -48,7 +48,7 @@ olli-mcp/
 | Env var | Required | Default |
 |---|---|---|
 | `OLLI_API_KEY` | Yes | — |
-| `OLLI_BASE_URL` | No | `https://api.olli.social/v1` |
+| `OLLI_BASE_URL` | No | `https://api.ollisocial.com/v1` |
 
 Startup fails with a clear error if `OLLI_API_KEY` is missing.
 
