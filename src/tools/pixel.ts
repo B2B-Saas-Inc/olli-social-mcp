@@ -73,7 +73,7 @@ export function registerPixelTools(server: McpServer, client: OlliClient) {
     'List recent visitor sessions captured by the tracking pixel. Returns company identification, page views, and engagement data.',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
-      since: z.string().optional().describe('ISO date to filter from (default: 7 days ago)'),
+      since: z.string().optional().describe('ISO 8601 date or time; only sessions last seen on or after it (default: all time)'),
       page: z.number().optional().describe('Page number (default: 1)'),
       per_page: z.number().optional().describe('Results per page (default: 25, max: 100)'),
     },
@@ -106,7 +106,7 @@ export function registerPixelTools(server: McpServer, client: OlliClient) {
     'Get aggregated visitor session statistics for a workspace',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
-      since: z.string().optional().describe('ISO date to filter from'),
+      since: z.string().optional().describe('ISO 8601 date or time; counts only sessions last seen on or after it (default: all time)'),
     },
     async ({ workspace_id, since }) => {
       const params = new URLSearchParams()
