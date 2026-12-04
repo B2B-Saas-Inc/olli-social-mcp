@@ -18,6 +18,7 @@ export class OlliClient {
     method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
     path: string,
     body?: unknown,
+    signal?: AbortSignal,
   ): Promise<T> {
     const url = `${this.baseUrl}${path}`
     let response: Response
@@ -29,6 +30,7 @@ export class OlliClient {
           'X-API-Key': this.apiKey,
         },
         body: body !== undefined ? JSON.stringify(body) : undefined,
+        signal,
       })
     } catch (err) {
       throw new McpError(
@@ -45,11 +47,23 @@ export class OlliClient {
       } catch {
         // ignore parse errors
       }
-      throw new McpError(ErrorCode.InternalError, message)
+      // `status` is read by analytics to break failures down by HTTP status.
+      throw Object.assign(new McpError(ErrorCode.InternalError, message), { status: response.status })
     }
 
     if (response.status === 204) return undefined as T
     return response.json() as Promise<T>
+  }
+
+  /** Id of the user who owns the API key. Used only to attribute analytics events. */
+  async currentUserId(timeoutMs: number): Promise<string | null> {
+    const profile = await this.request<{ data?: { id?: unknown } }>(
+      'GET',
+      '/profile',
+      undefined,
+      AbortSignal.timeout(timeoutMs),
+    )
+    return typeof profile?.data?.id === 'string' ? profile.data.id : null
   }
 
   get<T>(path: string) { return this.request<T>('GET', path) }

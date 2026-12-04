@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { startAnalytics } from './analytics.js'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { OlliClient } from './client.js'
@@ -26,6 +27,10 @@ import { registerSettingsTools } from './tools/settings.js'
 import { registerGamificationTools } from './tools/gamification.js'
 import { registerContentConfigTools } from './tools/content_config.js'
 import { registerAvatarTools } from './tools/avatar.js'
+
+// stdout carries the MCP protocol and nothing else. The transport writes to
+// process.stdout directly, so send every library's console logging to stderr.
+console.log = console.info = console.debug = console.error
 
 const server = new McpServer({
   name: 'olli',
@@ -62,6 +67,9 @@ registerContentConfigTools(server, client)
 // These tools are loaded from src/generated/avatar-schemas.json — run `npm run sync-schemas` to update.
 // If the schemas file is missing, avatar tools are simply skipped (non-breaking).
 registerAvatarTools(server, client)
+
+// Must run after every tool is registered and before connect.
+await startAnalytics(server, client)
 
 const transport = new StdioServerTransport()
 server.connect(transport).catch((err) => {
