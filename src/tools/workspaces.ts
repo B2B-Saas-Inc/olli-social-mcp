@@ -2,6 +2,18 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import type { OlliClient } from '../client.js'
 
+/** The settings keys that PATCH /v1/workspaces/:id permits. */
+const workspaceSettings = z
+  .object({
+    ai_instructions: z.string().optional().describe('Company instructions the AI follows when writing content'),
+    common_misspellings: z
+      .array(z.object({ wrong: z.string(), correct: z.string() }).strict())
+      .optional()
+      .describe('Misspellings and their corrections'),
+    brand_block_list: z.array(z.string()).optional().describe('Words or phrases the AI must never use'),
+  })
+  .strict()
+
 export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
   server.tool(
     'list_workspaces',
@@ -32,16 +44,31 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
     },
   )
 
-  server.tool(
+  // registerTool with a strict schema: the API drops parameters it does not
+  // permit and still answers 200, so an unknown argument has to fail here.
+  server.registerTool(
     'update_workspace',
-    'Update workspace settings (name, description, brand voice, etc.)',
     {
-      workspace_id: z.string().describe('Workspace slug or UUID'),
-      name: z.string().optional(),
-      description: z.string().optional(),
-      website_url: z.string().optional(),
-      brand_voice: z.string().optional(),
-      settings: z.record(z.unknown()).optional().describe('Workspace settings object'),
+      description:
+        'Update a workspace profile (name, description, domain, industry, company size) and its AI writing settings. Requires workspace admin, a plan with API access, and a current subscription.',
+      inputSchema: z
+        .object({
+          workspace_id: z.string().describe('Workspace slug or UUID'),
+          name: z.string().optional().describe('Workspace name (2-100 characters)'),
+          description: z.string().optional(),
+          domain: z
+            .string()
+            .optional()
+            .describe('Workspace domain, e.g. example.com. Changing it clears domain verification.'),
+          industry: z.string().optional(),
+          company_size: z.string().optional(),
+          settings: workspaceSettings
+            .optional()
+            .describe(
+              'AI writing settings. This replaces all stored settings, so a key you leave out is erased. To keep a value, read it with get_workspace and send it back.',
+            ),
+        })
+        .strict(),
     },
     async ({ workspace_id, ...params }) => {
       const data = await client.patch(`/workspaces/${workspace_id}`, { workspace: params })
