@@ -94,7 +94,9 @@ While analytics are on:
 - Each tool gains a `context` argument where the agent states why it is calling. It is removed before the tool runs.
 - A `get_more_tools` tool lets the agent report a capability this server lacks. Its description of that gap is sent as the intent.
 
-## Tools (68)
+## Tools (164)
+
+The table lists the main ones. Some need a plan or a module: posting to X, own short link domains, Studio and visitor sessions need the Team or Custom plan, and the API refuses them on other plans with an upgrade message that the tools pass on.
 
 | Category | Tools |
 |---|---|
@@ -102,13 +104,17 @@ While analytics are on:
 | Campaigns | `list_campaigns`, `get_campaign`, `create_campaign`, `update_campaign`, `delete_campaign` |
 | Drafts | `list_drafts`, `get_draft`, `create_draft`, `update_draft`, `delete_draft`, `publish_draft`, `schedule_draft` |
 | Calendar | `list_calendar_events`, `get_calendar_event`, `create_calendar_event`, `update_calendar_event`, `delete_calendar_event` |
-| Assets | `list_assets`, `get_asset`, `create_asset`, `delete_asset` |
+| Assets | `list_assets`, `get_asset`, `create_asset`, `delete_asset`, `merge_asset_sizes`, `split_asset_size`, `make_main_asset_size`, `fetch_link_image` |
+| Posting | `list_social_accounts`, `create_social_post` |
+| Mentions | `search_mentions`, `search_bluesky_mentions`, `create_mention`, `get_mentions` |
+| Short links | `get_short_link_settings`, `update_short_link_settings`, `list_short_link_domains`, `add_short_link_domain`, `check_short_link_domain`, `delete_short_link_domain`, `list_short_links` |
+| Studio | `list_studio_templates`, `get_studio_template`, `create_studio_template`, `update_studio_template`, `delete_studio_template`, `duplicate_studio_template`, `retry_studio_template`, `suggest_studio_copy`, `list_studio_renders`, `save_studio_render` |
 | ICPs | `list_icps`, `create_icp`, `update_icp`, `delete_icp` |
 | Industries | `list_industries`, `create_industry`, `update_industry`, `delete_industry` |
 | Products | `list_products`, `create_product`, `update_product`, `delete_product` |
 | Teams | `list_teams`, `get_team`, `create_team`, `update_team`, `delete_team`, `list_team_members`, `add_team_member`, `remove_team_member` |
 | AI | `generate_post`, `improve_content`, `create_variations`, `suggest_hashtags`, `analyze_content`, `get_ai_usage`, `campaign_generate`, `avatar_chat`, `list_avatar_conversations`, `get_avatar_conversation` |
-| Analytics | `get_analytics` |
+| Analytics | `get_analytics`, `list_post_metrics`, `sync_x_post_metrics` |
 | Amplification | `list_amplification_posts`, `get_amplification_post`, `create_amplification_post`, `delete_amplification_post` |
 | Leaderboard | `get_leaderboard` |
 | Integrations | `list_integrations`, `get_linkedin_organizations`, `select_linkedin_organization`, `sync_linkedin`, `get_linkedin_analytics`, `disconnect_integration` |

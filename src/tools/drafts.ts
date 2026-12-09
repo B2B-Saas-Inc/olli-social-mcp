@@ -1,7 +1,20 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import type { OlliClient } from '../client.js'
-import { PLATFORMS } from '../constants.js'
+import { MENTION_RULE, PLATFORMS, X_RULE } from '../constants.js'
+
+const ACCOUNT_HELP =
+  'Name the account with social_account_id (from list_social_accounts), on any network. integration_id with author_type is the older LinkedIn-only form.'
+
+const accountArgs = {
+  social_account_id: z.string().optional().describe('Social account UUID from list_social_accounts'),
+  integration_id: z.string().optional().describe('Older form: LinkedIn integration UUID'),
+  author_type: z
+    .enum(['member', 'organization'])
+    .optional()
+    .describe('With integration_id: post as the member or the company page'),
+  media_asset_id: z.string().optional().describe("Attach this Library asset instead of the draft's file"),
+}
 
 const base = (workspaceId: string) => `/workspaces/${workspaceId}/drafts`
 
@@ -43,7 +56,7 @@ export function registerDraftTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'create_draft',
-    'Create a new draft',
+    `Create a new draft. ${MENTION_RULE}`,
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       title: z.string().optional(),
@@ -95,37 +108,29 @@ export function registerDraftTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'publish_draft',
-    'Publish a draft immediately to a connected social account',
+    `Publish a draft now to one social account, using the draft's version for that account's network. ${ACCOUNT_HELP} ${X_RULE}`,
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       id: z.string().describe('Draft UUID'),
-      integration_id: z.string().describe('LinkedIn integration UUID'),
-      author_type: z.enum(['member', 'organization']).default('member'),
+      ...accountArgs,
     },
-    async ({ workspace_id, id, integration_id, author_type }) => {
-      const data = await client.post(
-        `${base(workspace_id)}/${id}/publish_now`,
-        { integration_id, author_type },
-      )
+    async ({ workspace_id, id, ...account }) => {
+      const data = await client.post(`${base(workspace_id)}/${id}/publish_now`, account)
       return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
     },
   )
 
   server.tool(
     'schedule_draft',
-    'Schedule a draft for future publishing',
+    `Schedule a draft to publish later to one social account, using the draft's version for that account's network. ${ACCOUNT_HELP} ${X_RULE}`,
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       id: z.string().describe('Draft UUID'),
-      integration_id: z.string().describe('LinkedIn integration UUID'),
       scheduled_for: z.string().describe('ISO 8601 datetime to publish at'),
-      author_type: z.enum(['member', 'organization']).default('member'),
+      ...accountArgs,
     },
-    async ({ workspace_id, id, integration_id, scheduled_for, author_type }) => {
-      const data = await client.post(
-        `${base(workspace_id)}/${id}/schedule`,
-        { integration_id, scheduled_for, author_type },
-      )
+    async ({ workspace_id, id, ...rest }) => {
+      const data = await client.post(`${base(workspace_id)}/${id}/schedule`, rest)
       return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
     },
   )

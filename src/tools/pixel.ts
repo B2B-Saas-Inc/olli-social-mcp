@@ -70,7 +70,7 @@ export function registerPixelTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'list_visitor_sessions',
-    'List recent visitor sessions captured by the tracking pixel. Returns company identification, page views, and engagement data.',
+    'List recent visitor sessions captured by the tracking pixel. Returns company identification, page views, and engagement data. Needs Prospecting turned on and Pixel tracking on the plan (Team or Custom). Companies come from an IP lookup on each visit; no contact enrichment provider is connected, so never tell the user a visitor was enriched or name a person the data does not show.',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       since: z.string().optional().describe('ISO 8601 date or time; only sessions last seen on or after it (default: all time)'),
@@ -90,7 +90,7 @@ export function registerPixelTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'get_visitor_session',
-    'Get detailed info about a specific visitor session including page views and identified company',
+    'Get detailed info about a specific visitor session including page views and identified company. Needs Prospecting turned on and Pixel tracking on the plan (Team or Custom). Companies come from an IP lookup on each visit; no contact enrichment provider is connected, so never tell the user a visitor was enriched or name a person the data does not show.',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       id: z.string().describe('Visitor session UUID'),
@@ -103,7 +103,7 @@ export function registerPixelTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'get_visitor_stats',
-    'Get aggregated visitor session statistics for a workspace',
+    'Get aggregated visitor session statistics for a workspace. Needs Prospecting turned on and Pixel tracking on the plan (Team or Custom). Companies come from an IP lookup on each visit; no contact enrichment provider is connected, so never tell the user a visitor was enriched or name a person the data does not show.',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       since: z.string().optional().describe('ISO 8601 date or time; counts only sessions last seen on or after it (default: all time)'),
