@@ -26,6 +26,10 @@ import { registerTrackedProfileTools } from './tools/tracked_profiles.js'
 import { registerSettingsTools } from './tools/settings.js'
 import { registerGamificationTools } from './tools/gamification.js'
 import { registerContentConfigTools } from './tools/content_config.js'
+import { registerSocialPostingTools } from './tools/social_posting.js'
+import { registerMentionTools } from './tools/mentions.js'
+import { registerShortLinkTools } from './tools/short_links.js'
+import { registerStudioTools } from './tools/studio.js'
 
 // stdout carries the MCP protocol and nothing else. The transport writes to
 // process.stdout directly, so send every library's console logging to stderr.
@@ -67,6 +71,10 @@ registerTrackedProfileTools(server, client)
 registerSettingsTools(server, client)
 registerGamificationTools(server, client)
 registerContentConfigTools(server, client)
+registerSocialPostingTools(server, client)
+registerMentionTools(server, client)
+registerShortLinkTools(server, client)
+registerStudioTools(server, client)
 
 // Must run after every tool is registered and before connect.
 await startAnalytics(server, client)

@@ -42,15 +42,17 @@ export class OlliClient {
     }
 
     if (!response.ok) {
-      let message = `HTTP ${response.status}`
+      let failure: ApiFailure = { message: `HTTP ${response.status}` }
       try {
-        const json = (await response.json()) as { error?: { message?: string } }
-        if (json.error?.message) message = json.error.message
+        failure = apiFailure(await response.json(), response.status)
       } catch {
         // ignore parse errors
       }
       // `status` is read by analytics to break failures down by HTTP status.
-      throw Object.assign(new McpError(ErrorCode.InternalError, message), { status: response.status })
+      throw Object.assign(new McpError(ErrorCode.InternalError, failure.message), {
+        status: response.status,
+        code: failure.code,
+      })
     }
 
     if (response.status === 204) return undefined as T
@@ -71,6 +73,69 @@ export class OlliClient {
   get<T>(path: string) { return this.request<T>('GET', path) }
   post<T>(path: string, body: unknown) { return this.request<T>('POST', path, body) }
   patch<T>(path: string, body: unknown) { return this.request<T>('PATCH', path, body) }
+  postForm<T>(path: string, form: FormData) { return this.request<T>('POST', path, form) }
   patchForm<T>(path: string, form: FormData) { return this.request<T>('PATCH', path, form) }
   delete<T = void>(path: string) { return this.request<T>('DELETE', path) }
+}
+
+export interface ApiFailure {
+  message: string
+  code?: string
+}
+
+const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : undefined)
+
+/** Field errors as one line: an array of strings, or { field: [messages] }. */
+function detailText(details: unknown): string | undefined {
+  if (Array.isArray(details)) return details.map(String).join(' ') || undefined
+  if (!details || typeof details !== 'object') return text(details)
+  const lines = Object.entries(details as Record<string, unknown>).map(([field, messages]) => {
+    const said = Array.isArray(messages) ? messages.map(String).join(', ') : String(messages)
+    return field === 'base' ? said : `${field} ${said}`
+  })
+  return lines.join('; ') || undefined
+}
+
+/**
+ * The message of an Olli API error body, passed on as the API wrote it, so an
+ * assistant can repeat it. The API answers in three shapes:
+ *   { error: { code, message, details } }            most errors
+ *   { error: "...", code, upgrade_url }              not on the workspace's plan
+ *   { errors: [...] } or { message: "..." }          a few older endpoints
+ * A plan refusal also says where to upgrade.
+ */
+export function apiFailure(body: unknown, status: number): ApiFailure {
+  const json = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>
+  const error = json.error
+  let message: string | undefined
+  let code = text(json.code)
+  let details: string | undefined
+
+  if (error && typeof error === 'object' && !Array.isArray(error)) {
+    const nested = error as Record<string, unknown>
+    message = text(nested.message)
+    code = text(nested.code) ?? code
+    details = detailText(nested.details)
+  } else {
+    message = text(error)
+  }
+  if (!message && Array.isArray(json.errors)) {
+    message = json.errors
+      .map((item) =>
+        item && typeof item === 'object'
+          ? text((item as Record<string, unknown>).detail) ?? text((item as Record<string, unknown>).message) ??
+            text((item as Record<string, unknown>).title)
+          : text(item),
+      )
+      .filter(Boolean)
+      .join(' ') || undefined
+  }
+  message ??= text(json.message) ?? `HTTP ${status}`
+  if (details && !message.includes(details)) message = `${message}: ${details}`
+
+  const upgradeUrl = text(json.upgrade_url)
+  if (upgradeUrl || code === 'feature_not_available') {
+    message = `${message} (Not on this workspace's plan. An admin can upgrade in the Olli app at ${upgradeUrl ?? '/billing'}.)`
+  }
+  return { message, code }
 }

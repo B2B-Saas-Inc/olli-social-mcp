@@ -1,0 +1,200 @@
+/**
+ * Checks what the tools for the December 2026 features send: social posts,
+ * short link settings, Studio uploads, video sizes and draft publishing. Plan
+ * gates stay in the API; these tools only pass its answers on. Fetch is
+ * stubbed, so nothing leaves the process.
+ */
+
+import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test, type TestContext } from 'node:test'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { OlliClient } from '../src/client.js'
+import { registerAssetTools } from '../src/tools/assets.js'
+import { registerDraftTools } from '../src/tools/drafts.js'
+import { registerShortLinkTools } from '../src/tools/short_links.js'
+import { registerSocialPostingTools } from '../src/tools/social_posting.js'
+import { registerStudioTools } from '../src/tools/studio.js'
+
+const PNG = fileURLToPath(new URL('./fixtures/logo.png', import.meta.url))
+
+interface Sent {
+  method: string
+  pathname: string
+  search: string
+  body: unknown
+}
+
+async function connect(t: TestContext, respond: () => Response = () => Response.json({})) {
+  const requests: Sent[] = []
+  t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit) => {
+    const parsed = new URL(url)
+    requests.push({
+      method: init.method ?? 'GET',
+      pathname: parsed.pathname,
+      search: parsed.search,
+      body: typeof init.body === 'string' ? JSON.parse(init.body) : init.body,
+    })
+    return respond()
+  })
+  process.env.OLLI_API_KEY = 'test-key'
+  process.env.OLLI_BASE_URL = 'http://olli.invalid/v1'
+
+  const server = new McpServer({ name: 'olli-feature-check', version: '0' })
+  const olli = new OlliClient()
+  for (const register of [registerAssetTools, registerDraftTools, registerShortLinkTools, registerSocialPostingTools,
+    registerStudioTools]) register(server, olli)
+  const mcp = new Client({ name: 'olli-feature-check', version: '0' })
+  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
+  await Promise.all([server.connect(serverSide), mcp.connect(clientSide)])
+  t.after(() => mcp.close())
+  const call = (name: string, args: Record<string, unknown>) => mcp.callTool({ name, arguments: args })
+  return { call, requests }
+}
+
+const resultText = (result: Awaited<ReturnType<Client['callTool']>>) =>
+  (result.content as { text: string }[]).map((part) => part.text).join('')
+
+test('create_social_post sends the post as the API reads it', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('create_social_post', {
+    workspace_id: 'acme',
+    social_account_ids: ['a1', 'a2'],
+    content: 'Hello @[Ada](mention:m1)',
+    media_asset_id: 'v1',
+    fit_media_sizes: true,
+    versions: { linkedin: { content: 'Longer LinkedIn copy' } },
+    link_settings: { shorten: false, utm: { utm_campaign: { value: 'launch', override: true } } },
+  })
+
+  assert.deepEqual(requests, [{
+    method: 'POST',
+    pathname: '/v1/workspaces/acme/social_posts',
+    search: '',
+    body: {
+      social_account_ids: ['a1', 'a2'],
+      content: 'Hello @[Ada](mention:m1)',
+      media_asset_id: 'v1',
+      fit_media_sizes: true,
+      versions: { linkedin: { content: 'Longer LinkedIn copy' } },
+      link_settings: { shorten: false, utm: { utm_campaign: { value: 'launch', override: true } } },
+    },
+  }])
+})
+
+test('create_social_post refuses a version field the API would refuse, without sending a request', async (t) => {
+  const { call, requests } = await connect(t)
+  const youtube = await call('create_social_post', {
+    workspace_id: 'acme', social_account_ids: ['a1'], content: 'Hi', versions: { youtube: { title: 'Launch film' } },
+  })
+  const linkedin = await call('create_social_post', {
+    workspace_id: 'acme', social_account_ids: ['a1'], content: 'Hi', versions: { linkedin: { title: 'YouTube only' } },
+  })
+
+  assert.ok(!youtube.isError)
+  assert.ok(linkedin.isError)
+  assert.equal(requests.length, 1)
+})
+
+test('update_short_link_settings sends the changes under short_link_settings', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('update_short_link_settings', {
+    workspace_id: 'acme', shorten_by_default: false, utm: { utm_medium: { value: 'organic', override: true } },
+  })
+
+  assert.equal(requests[0].method, 'PATCH')
+  assert.deepEqual(requests[0].body, {
+    short_link_settings: { shorten_by_default: false, utm: { utm_medium: { value: 'organic', override: true } } },
+  })
+})
+
+test('list_short_links passes its filters as query parameters', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('list_short_links', { workspace_id: 'acme', since: '2026-12-01', network: 'linkedin', limit: 10 })
+
+  assert.equal(requests[0].pathname, '/v1/workspaces/acme/short_links')
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(requests[0].search)), {
+    since: '2026-12-01', network: 'linkedin', limit: '10',
+  })
+})
+
+test('create_studio_template uploads the screenshot as source_image', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('create_studio_template', { workspace_id: 'acme', file_path: PNG, name: 'Launch card' })
+
+  const form = requests[0].body as FormData
+  assert.equal(requests[0].pathname, '/v1/workspaces/acme/studio/templates')
+  assert.equal((form.get('source_image') as File).type, 'image/png')
+  assert.equal(form.get('name'), 'Launch card')
+})
+
+test('save_studio_render sends the PNG, the values as JSON and compose', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('save_studio_render', {
+    workspace_id: 'acme', id: 't1', file_path: PNG, values: { headline: 'Big news' }, caption: 'Out now', compose: true,
+  })
+
+  const form = requests[0].body as FormData
+  assert.equal(requests[0].pathname, '/v1/workspaces/acme/studio/templates/t1/renders')
+  assert.equal((form.get('file') as File).type, 'image/png')
+  assert.deepEqual(JSON.parse(form.get('values') as string), { headline: 'Big news' })
+  assert.equal(form.get('caption'), 'Out now')
+  assert.equal(form.get('compose'), 'true')
+})
+
+test('save_studio_render refuses an image that is not a PNG, without sending a request', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'olli-studio-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const jpeg = join(dir, 'card.jpg')
+  await writeFile(jpeg, Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0, 0, 0]))
+  const { call, requests } = await connect(t)
+
+  const result = await call('save_studio_render', { workspace_id: 'acme', id: 't1', file_path: jpeg })
+
+  assert.ok(result.isError)
+  assert.match(resultText(result), /PNG/)
+  assert.equal(requests.length, 0)
+})
+
+test('the video size tools send what the renditions endpoint reads', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('merge_asset_sizes', { workspace_id: 'acme', asset_id: 'main', asset_ids: ['square', 'tall'] })
+  await call('make_main_asset_size', { workspace_id: 'acme', asset_id: 'main', id: 'square' })
+
+  assert.deepEqual(requests.map(({ method, pathname, body }) => [method, pathname, body]), [
+    ['POST', '/v1/workspaces/acme/assets/main/renditions', { asset_ids: ['square', 'tall'] }],
+    ['PATCH', '/v1/workspaces/acme/assets/main/renditions/square', { main: true }],
+  ])
+})
+
+test('fetch_link_image says so when the page has no image', async (t) => {
+  const { call } = await connect(t, () => new Response(null, { status: 204 }))
+  const result = await call('fetch_link_image', { workspace_id: 'acme', url: 'https://example.com/post' })
+
+  assert.match(resultText(result), /no preview image/)
+})
+
+test('publish_draft names the account by social_account_id', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('publish_draft', { workspace_id: 'acme', id: 'd1', social_account_id: 's1' })
+
+  assert.equal(requests[0].pathname, '/v1/workspaces/acme/drafts/d1/publish_now')
+  assert.deepEqual(requests[0].body, { social_account_id: 's1' })
+})
+
+test('a plan refusal reaches the assistant with the upgrade message', async (t) => {
+  const { call } = await connect(t, () =>
+    Response.json(
+      { error: 'Posting to X requires a Team plan.', code: 'feature_not_available', upgrade_url: '/billing' },
+      { status: 403 },
+    ))
+  const result = await call('create_social_post', { workspace_id: 'acme', social_account_ids: ['x1'], content: 'Hi' })
+
+  assert.ok(result.isError)
+  assert.match(resultText(result), /Posting to X requires a Team plan\..*\/billing/)
+})
