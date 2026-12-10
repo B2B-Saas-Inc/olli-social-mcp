@@ -23,7 +23,7 @@ interface JsonSchema {
 }
 
 /** workspace_update_params, less logo_attachment, which upload_workspace_logo sends. */
-const PERMITTED = ['company_size', 'description', 'domain', 'industry', 'name', 'settings']
+const PERMITTED = ['company_size', 'description', 'domain', 'industry', 'name', 'settings', 'time_zone']
 const PERMITTED_SETTINGS = ['ai_instructions', 'brand_block_list', 'brand_voice', 'common_misspellings']
 const PERMITTED_MISSPELLING = ['correct', 'wrong']
 
@@ -72,6 +72,7 @@ test('update_workspace sends the permitted parameters under workspace', async (t
     domain: 'example.com',
     industry: 'Software',
     company_size: '11-50',
+    time_zone: 'Europe/London',
     settings: {
       ai_instructions: 'Write in plain English.',
       brand_voice: 'Friendly and direct.',
