@@ -94,7 +94,7 @@ While analytics are on:
 - Each tool gains a `context` argument where the agent states why it is calling. It is removed before the tool runs.
 - A `get_more_tools` tool lets the agent report a capability this server lacks. Its description of that gap is sent as the intent.
 
-## Tools (183)
+## Tools (194)
 
 The table lists the main ones. Some need a plan or a module: posting to X, own short link domains, Studio and visitor sessions need the Team or Custom plan, and the Feed needs its module. Otherwise the API refuses them with a message that the tools pass on.
 
@@ -108,6 +108,7 @@ The table lists the main ones. Some need a plan or a module: posting to X, own s
 | Posting | `list_social_accounts`, `create_social_post` |
 | Feed | `list_feed_items`, `list_feed_approvals`, `preview_link`, `clip_to_feed`, `get_feed_item`, `approve_feed_item`, `dismiss_feed_item`, `restore_feed_item`, `pin_feed_item`, `unpin_feed_item`, `get_feed_settings`, `update_feed_settings` |
 | Posting windows | `list_posting_windows`, `create_posting_window`, `update_posting_window`, `delete_posting_window`, `update_posting_settings`, `list_posting_slots`, `get_next_posting_slot` |
+| Automations | `list_automations`, `get_automation`, `create_automation`, `update_automation`, `enable_automation`, `disable_automation`, `test_automation`, `list_automation_runs`, `delete_automation`, `rotate_automation_secret`, `approve_draft` |
 | Mentions | `search_mentions`, `search_bluesky_mentions`, `create_mention`, `get_mentions` |
 | Short links | `get_short_link_settings`, `update_short_link_settings`, `list_short_link_domains`, `add_short_link_domain`, `check_short_link_domain`, `delete_short_link_domain`, `list_short_links` |
 | Studio | `list_studio_templates`, `get_studio_template`, `create_studio_template`, `update_studio_template`, `delete_studio_template`, `duplicate_studio_template`, `retry_studio_template`, `suggest_studio_copy`, `list_studio_renders`, `save_studio_render` |
