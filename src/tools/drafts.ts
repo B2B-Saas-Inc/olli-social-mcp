@@ -122,11 +122,12 @@ export function registerDraftTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'schedule_draft',
-    `Schedule a draft to publish later to one social account, using the draft's version for that account's network. ${ACCOUNT_HELP} ${X_RULE}`,
+    `Schedule a draft to publish later to one social account, using the draft's version for that account's network. Give scheduled_for, or at: "next_open_slot" for the first open posting slot. A time outside the workspace's posting windows is refused, or scheduled with an outside_posting_window warning in meta.warnings: tell the user. ${ACCOUNT_HELP} ${X_RULE}`,
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       id: z.string().describe('Draft UUID'),
-      scheduled_for: z.string().describe('ISO 8601 datetime to publish at'),
+      scheduled_for: z.string().optional().describe('ISO 8601 datetime to publish at'),
+      at: z.enum(['next_open_slot']).optional().describe('next_open_slot: the first open posting slot, instead of scheduled_for'),
       ...accountArgs,
     },
     async ({ workspace_id, id, ...rest }) => {
