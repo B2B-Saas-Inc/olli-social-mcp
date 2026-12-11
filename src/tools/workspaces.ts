@@ -52,7 +52,7 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
     'update_workspace',
     {
       description:
-        'Update a workspace profile (name, description, domain, industry, company size) and its AI writing settings. To change the logo, use upload_workspace_logo. Requires workspace admin, a plan with API access, and a current subscription.',
+        'Update a workspace profile (name, description, domain, industry, company size, time zone) and its AI writing settings. To change the logo, use upload_workspace_logo. Requires workspace admin, a plan with API access, and a current subscription.',
       inputSchema: z
         .object({
           workspace_id: z.string().describe('Workspace slug or UUID'),
@@ -66,6 +66,12 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
             ),
           industry: z.string().optional(),
           company_size: z.string().optional(),
+          time_zone: z
+            .string()
+            .optional()
+            .describe(
+              'IANA time zone name, e.g. Europe/London. Posting windows, goal weeks and streaks follow it. An unknown name is refused.',
+            ),
           settings: workspaceSettings
             .optional()
             .describe(
