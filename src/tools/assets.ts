@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import type { OlliClient } from '../client.js'
+import { readImageFile } from '../image-file.js'
 
 const base = (workspaceId: string) => `/workspaces/${workspaceId}/assets`
 
@@ -54,6 +55,33 @@ export function registerAssetTools(server: McpServer, client: OlliClient) {
     },
     async ({ workspace_id, ...params }) => {
       const data = await client.post(base(workspace_id), { asset: params })
+      return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
+    },
+  )
+
+  server.registerTool(
+    'upload_asset',
+    {
+      description:
+        "Upload an image file on this computer to the workspace Library: PNG, JPEG, GIF or WebP, up to 5 MB. Returns the new asset; pass its id as media_asset_id to create_social_post, or attach it to a draft. Anyone with the asset's URL can view it. Use create_asset instead for an image already at a public URL.",
+      inputSchema: z
+        .object({
+          workspace_id: z.string().describe('Workspace slug or UUID'),
+          file_path: z.string().describe('Absolute path of the image file'),
+          name: z.string().optional().describe('Asset name (default: the file name)'),
+          tags: z.array(z.string()).optional(),
+        })
+        .strict(),
+    },
+    async ({ workspace_id, file_path, name, tags }) => {
+      const { bytes, type, extension } = await readImageFile(file_path)
+      const fileName = file_path.split(/[\\/]/).pop() || `image.${extension}`
+      const form = new FormData()
+      form.append('asset[file]', new Blob([bytes], { type }), `upload.${extension}`)
+      form.append('asset[name]', name ?? fileName.replace(/\.[^.]+$/, ''))
+      form.append('asset[asset_type]', 'image')
+      for (const tag of tags ?? []) form.append('asset[tags][]', tag)
+      const data = await client.postForm(base(workspace_id), form)
       return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
     },
   )
