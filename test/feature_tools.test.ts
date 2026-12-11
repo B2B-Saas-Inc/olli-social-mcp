@@ -133,6 +133,38 @@ test('create_studio_template uploads the screenshot as source_image', async (t) 
   assert.equal(form.get('name'), 'Launch card')
 })
 
+test('upload_asset sends a local image as asset[file], named after the file unless named', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('upload_asset', { workspace_id: 'acme', file_path: PNG, tags: ['launch', 'card'] })
+  await call('upload_asset', { workspace_id: 'acme', file_path: PNG, name: 'Launch card' })
+
+  const [first, second] = requests.map((request) => request.body as FormData)
+  assert.deepEqual(requests.map((request) => [request.method, request.pathname]), [
+    ['POST', '/v1/workspaces/acme/assets'], ['POST', '/v1/workspaces/acme/assets'],
+  ])
+  assert.equal((first.get('asset[file]') as File).type, 'image/png')
+  assert.equal(first.get('asset[asset_type]'), 'image')
+  assert.equal(first.get('asset[name]'), 'logo')
+  assert.deepEqual(first.getAll('asset[tags][]'), ['launch', 'card'])
+  assert.equal(second.get('asset[name]'), 'Launch card')
+  // The upload's own file name leaves the local path behind.
+  assert.equal((first.get('asset[file]') as File).name, 'upload.png')
+})
+
+test('upload_asset refuses a file that is not an image, without sending a request', async (t) => {
+  const { call, requests } = await connect(t)
+  const dir = await mkdtemp(join(tmpdir(), 'olli-upload-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const notes = join(dir, 'notes.png')
+  await writeFile(notes, 'OLLI_API_KEY=olli_sk_secret')
+
+  const result = await call('upload_asset', { workspace_id: 'acme', file_path: notes })
+
+  assert.ok(result.isError)
+  assert.match(JSON.stringify(result.content), /not a PNG, JPEG, GIF or WebP/)
+  assert.deepEqual(requests, [])
+})
+
 test('save_studio_render sends the PNG, the values as JSON and compose', async (t) => {
   const { call, requests } = await connect(t)
   await call('save_studio_render', {

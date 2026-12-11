@@ -104,7 +104,7 @@ The table lists the main ones. Some need a plan or a module: posting to X, own s
 | Campaigns | `list_campaigns`, `get_campaign`, `create_campaign`, `update_campaign`, `delete_campaign` |
 | Drafts | `list_drafts`, `get_draft`, `create_draft`, `update_draft`, `delete_draft`, `publish_draft`, `schedule_draft` |
 | Calendar | `list_calendar_events`, `get_calendar_event`, `create_calendar_event`, `update_calendar_event`, `delete_calendar_event` |
-| Assets | `list_assets`, `get_asset`, `create_asset`, `delete_asset`, `merge_asset_sizes`, `split_asset_size`, `make_main_asset_size`, `fetch_link_image` |
+| Assets | `list_assets`, `get_asset`, `create_asset`, `upload_asset`, `delete_asset`, `merge_asset_sizes`, `split_asset_size`, `make_main_asset_size`, `fetch_link_image` |
 | Posting | `list_social_accounts`, `create_social_post` |
 | Feed | `list_feed_items`, `list_feed_approvals`, `preview_link`, `clip_to_feed`, `get_feed_item`, `approve_feed_item`, `dismiss_feed_item`, `restore_feed_item`, `pin_feed_item`, `unpin_feed_item`, `get_feed_settings`, `update_feed_settings` |
 | Posting windows | `list_posting_windows`, `create_posting_window`, `update_posting_window`, `delete_posting_window`, `update_posting_settings`, `list_posting_slots`, `get_next_posting_slot` |
