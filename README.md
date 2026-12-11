@@ -94,9 +94,9 @@ While analytics are on:
 - Each tool gains a `context` argument where the agent states why it is calling. It is removed before the tool runs.
 - A `get_more_tools` tool lets the agent report a capability this server lacks. Its description of that gap is sent as the intent.
 
-## Tools (164)
+## Tools (176)
 
-The table lists the main ones. Some need a plan or a module: posting to X, own short link domains, Studio and visitor sessions need the Team or Custom plan, and the API refuses them on other plans with an upgrade message that the tools pass on.
+The table lists the main ones. Some need a plan or a module: posting to X, own short link domains, Studio and visitor sessions need the Team or Custom plan, and the Feed needs its module. Otherwise the API refuses them with a message that the tools pass on.
 
 | Category | Tools |
 |---|---|
@@ -106,6 +106,7 @@ The table lists the main ones. Some need a plan or a module: posting to X, own s
 | Calendar | `list_calendar_events`, `get_calendar_event`, `create_calendar_event`, `update_calendar_event`, `delete_calendar_event` |
 | Assets | `list_assets`, `get_asset`, `create_asset`, `delete_asset`, `merge_asset_sizes`, `split_asset_size`, `make_main_asset_size`, `fetch_link_image` |
 | Posting | `list_social_accounts`, `create_social_post` |
+| Feed | `list_feed_items`, `list_feed_approvals`, `preview_link`, `clip_to_feed`, `get_feed_item`, `approve_feed_item`, `dismiss_feed_item`, `restore_feed_item`, `pin_feed_item`, `unpin_feed_item`, `get_feed_settings`, `update_feed_settings` |
 | Mentions | `search_mentions`, `search_bluesky_mentions`, `create_mention`, `get_mentions` |
 | Short links | `get_short_link_settings`, `update_short_link_settings`, `list_short_link_domains`, `add_short_link_domain`, `check_short_link_domain`, `delete_short_link_domain`, `list_short_links` |
 | Studio | `list_studio_templates`, `get_studio_template`, `create_studio_template`, `update_studio_template`, `delete_studio_template`, `duplicate_studio_template`, `retry_studio_template`, `suggest_studio_copy`, `list_studio_renders`, `save_studio_render` |
