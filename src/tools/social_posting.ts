@@ -58,7 +58,7 @@ export function registerSocialPostingTools(server: McpServer, client: OlliClient
     'create_social_post',
     {
       description:
-        `Publish or schedule one post to one or more social accounts (from list_social_accounts) in a single call, one calendar event per account. Without scheduled_for it publishes now. If any account rejects the post, nothing is created and the error says why. versions changes the text, file or thread for one network. Links in the text are shortened with the workspace's link settings unless link_settings says otherwise. ${MENTION_RULE} ${X_RULE}`,
+        `Publish or schedule one post to one or more social accounts (from list_social_accounts) in a single call, one calendar event per account. Without scheduled_for it publishes now. A scheduled time outside the workspace's posting windows is refused, or scheduled with an outside_posting_window warning in meta.warnings: tell the user. If any account rejects the post, nothing is created and the error says why. versions changes the text, file or thread for one network. Links in the text are shortened with the workspace's link settings unless link_settings says otherwise. ${MENTION_RULE} ${X_RULE}`,
       inputSchema: z
         .object({
           workspace_id: z.string().describe('Workspace slug or UUID'),

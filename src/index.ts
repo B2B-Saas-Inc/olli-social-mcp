@@ -31,6 +31,7 @@ import { registerMentionTools } from './tools/mentions.js'
 import { registerShortLinkTools } from './tools/short_links.js'
 import { registerStudioTools } from './tools/studio.js'
 import { registerFeedTools } from './tools/feed.js'
+import { registerPostingWindowTools } from './tools/posting_windows.js'
 
 // stdout carries the MCP protocol and nothing else. The transport writes to
 // process.stdout directly, so send every library's console logging to stderr.
@@ -77,6 +78,7 @@ registerMentionTools(server, client)
 registerShortLinkTools(server, client)
 registerStudioTools(server, client)
 registerFeedTools(server, client)
+registerPostingWindowTools(server, client)
 
 // Must run after every tool is registered and before connect.
 await startAnalytics(server, client)
