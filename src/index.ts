@@ -42,7 +42,7 @@ console.log = console.info = console.debug = console.error
 const server = new McpServer(
   {
     name: 'olli',
-    version: '0.3.0',
+    version: '0.4.0',
   },
   // zod builds one issue for every invalid element, so one oversized call can
   // stall the server (GHSA-mrhx-c7xc-m3w5). The SDK counts array elements and
