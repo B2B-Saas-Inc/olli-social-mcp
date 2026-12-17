@@ -1,16 +1,19 @@
-# Publishes the package to npm when a version tag is pushed, e.g. v0.5.0.
-# Needs one repository secret, NPM_TOKEN: an npm automation token that may
-# publish @b2b-saas-inc/olli-mcp-server.
+# Publishes the package to npm from main when package.json names a version
+# that npm does not have yet. To release, raise the version and merge.
+# Needs one repository secret, NPM_TOKEN: an npm token that may publish
+# @b2b-saas-inc/olli-mcp-server.
 name: Publish to npm
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   publish:
     name: Publish
     runs-on: ubuntu-latest
+    concurrency: publish-npm
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,11 +21,23 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
-      - run: npm ci
-      - name: Check the tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm publish --access public
+      - name: See whether this version is already on npm
+        id: version
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.publish == 'true'
+        run: npm ci
+      - if: steps.version.outputs.publish == 'true'
+        run: npm run typecheck
+      - if: steps.version.outputs.publish == 'true'
+        run: npm test
+      - if: steps.version.outputs.publish == 'true'
+        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
