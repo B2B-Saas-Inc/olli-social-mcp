@@ -1,0 +1,16 @@
+{
+  "name": "olli-social",
+  "description": "Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant.",
+  "owner": {
+    "name": "Olli Social",
+    "email": "support@ollisocial.com"
+  },
+  "plugins": [
+    {
+      "name": "olli-social",
+      "source": "./integrations/claude/olli-social",
+      "description": "Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant.",
+      "version": "0.5.0"
+    }
+  ]
+}

@@ -7,3 +7,6 @@ dist/
 *-debug.log
 *-debug.log.*
 firebase-debug.*.log
+
+# The gallery zips are built by `npm run package` and committed for upload.
+!integrations/dist/

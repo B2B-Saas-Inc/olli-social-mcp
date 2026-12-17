@@ -179,11 +179,12 @@ export function registerWorkspaceTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'create_invitation',
-    'Invite a user to the workspace by email',
+    'Invite one person to the workspace by email. Olli emails them a link; they become a member, and join the teams named in team_ids, when they accept. To invite several people, use invite_members. Requires workspace admin.',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       email: z.string().email().describe('Email address to invite'),
       role: z.enum(['admin', 'member', 'influencer', 'vip']).default('member'),
+      team_ids: z.array(z.string()).optional().describe('Team UUIDs (from list_teams) the person joins on accepting'),
     },
     async ({ workspace_id, ...params }) => {
       const data = await client.post(`/workspaces/${workspace_id}/invitations`, { invitation: params })

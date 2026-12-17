@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "olli": {
+      "type": "streamable-http",
+      "url": "https://mcp.ollisocial.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

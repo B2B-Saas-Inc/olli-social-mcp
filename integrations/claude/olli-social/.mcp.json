@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "olli": {
+      "type": "http",
+      "url": "https://mcp.ollisocial.com/mcp"
+    }
+  }
+}
