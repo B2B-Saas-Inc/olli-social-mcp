@@ -1,17 +1,32 @@
 import { McpError, ErrorCode } from '@modelcontextprotocol/sdk/types.js'
 
+/** How a client signs its requests. */
+export interface OlliClientOptions {
+  /**
+   * The OAuth access token of the person the hosted server is acting for. When
+   * it is absent, the client uses the OLLI_API_KEY of the person running the
+   * server on their own computer.
+   */
+  accessToken?: string
+  baseUrl?: string
+}
+
 export class OlliClient {
   private readonly baseUrl: string
-  private readonly apiKey: string
+  private readonly credentials: Record<string, string>
 
-  constructor() {
-    const key = process.env.OLLI_API_KEY
-    if (!key) {
-      console.error('Error: OLLI_API_KEY environment variable is required')
-      process.exit(1)
+  constructor(options: OlliClientOptions = {}) {
+    if (options.accessToken) {
+      this.credentials = { Authorization: `Bearer ${options.accessToken}` }
+    } else {
+      const key = process.env.OLLI_API_KEY
+      if (!key) {
+        console.error('Error: OLLI_API_KEY environment variable is required')
+        process.exit(1)
+      }
+      this.credentials = { 'X-API-Key': key }
     }
-    this.apiKey = key
-    this.baseUrl = (process.env.OLLI_BASE_URL ?? 'https://api.ollisocial.com/v1').replace(/\/$/, '')
+    this.baseUrl = (options.baseUrl ?? process.env.OLLI_BASE_URL ?? 'https://api.ollisocial.com/v1').replace(/\/$/, '')
   }
 
   private async request<T>(
@@ -29,7 +44,7 @@ export class OlliClient {
         method,
         headers: {
           ...(form ? {} : { 'Content-Type': 'application/json' }),
-          'X-API-Key': this.apiKey,
+          ...this.credentials,
         },
         body: form ? body : body !== undefined ? JSON.stringify(body) : undefined,
         signal,

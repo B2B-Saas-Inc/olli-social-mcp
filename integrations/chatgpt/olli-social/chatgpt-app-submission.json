@@ -1,0 +1,2063 @@
+{
+  "app_info": {
+    "name": "Olli Social",
+    "short_description": "Plan and publish social posts",
+    "long_description": "Olli Social is where a marketing team plans and publishes its social posts. This connects your assistant to your Olli workspace, so you can do that work in conversation.\n\nWhat you can do:\n- Write a post in your brand voice, choose the accounts it goes to, and publish it, schedule it or save it as a draft.\n- Schedule a batch of posts across the calendar, using your workspace's posting windows and open slots.\n- Score a draft before it goes out, and report how posts and campaigns performed.\n- Turn a launch brief from another tool, such as a Linear project or a Notion page, into a campaign with posts.\n- Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.\n- Plan a whole quarter of launches and social releases.\n\nThe assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under \"Connect with an agent\".\n\nYou need an Olli Social account on a Team or Custom plan.",
+    "developer_name": "Olli Social",
+    "category": "Marketing",
+    "mcp_server_url": "https://mcp.ollisocial.com/mcp",
+    "authentication": "oauth",
+    "website_url": "https://ollisocial.com",
+    "support_url": "mailto:support@ollisocial.com",
+    "privacy_policy_url": "https://ollisocial.com/privacy",
+    "terms_of_service_url": "https://ollisocial.com/terms",
+    "release_notes": "First release. Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant."
+  },
+  "tools": [
+    {
+      "name": "add_short_link_domain",
+      "title": "Add short link domain",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "add_team_member",
+      "title": "Add team member",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "analyze_content",
+      "title": "Analyze content",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "approve_draft",
+      "title": "Approve draft",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "approve_feed_item",
+      "title": "Approve feed item",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "approve_point_redemption",
+      "title": "Approve point redemption",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "avatar_chat",
+      "title": "Avatar chat",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "campaign_generate",
+      "title": "Campaign generate",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "check_short_link_domain",
+      "title": "Check short link domain",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "choose_social_accounts",
+      "title": "Choose social accounts",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "clip_to_feed",
+      "title": "Clip to feed",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_amplification_post",
+      "title": "Create amplification post",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "create_api_key",
+      "title": "Create api key",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_asset",
+      "title": "Create asset",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_automation",
+      "title": "Create automation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_calendar_event",
+      "title": "Create calendar event",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "create_campaign",
+      "title": "Create campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_compose_prompt",
+      "title": "Create compose prompt",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_domain_verification",
+      "title": "Create domain verification",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_draft",
+      "title": "Create draft",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_icp",
+      "title": "Create ICP",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_incentive_reward",
+      "title": "Create incentive reward",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_industry",
+      "title": "Create industry",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_invitation",
+      "title": "Create invitation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "create_mention",
+      "title": "Create mention",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "create_my_goal",
+      "title": "Create my goal",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_pixel_config",
+      "title": "Create pixel config",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_posting_window",
+      "title": "Create posting window",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_product",
+      "title": "Create product",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_rss_feed",
+      "title": "Create RSS feed",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_social_post",
+      "title": "Create social post",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "create_support_ticket",
+      "title": "Create support ticket",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "create_team",
+      "title": "Create team",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_tracked_profile",
+      "title": "Create tracked profile",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_variations",
+      "title": "Create variations",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_writing_sample",
+      "title": "Create writing sample",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_amplification_post",
+      "title": "Delete amplification post",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_api_key",
+      "title": "Delete api key",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_asset",
+      "title": "Delete asset",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_automation",
+      "title": "Delete automation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_calendar_event",
+      "title": "Delete calendar event",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_campaign",
+      "title": "Delete campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_compose_prompt",
+      "title": "Delete compose prompt",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_draft",
+      "title": "Delete draft",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_icp",
+      "title": "Delete ICP",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_incentive_reward",
+      "title": "Delete incentive reward",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_industry",
+      "title": "Delete industry",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_invitation",
+      "title": "Delete invitation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_my_goal",
+      "title": "Delete my goal",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_notification",
+      "title": "Delete notification",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_pixel_config",
+      "title": "Delete pixel config",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_posting_window",
+      "title": "Delete posting window",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_product",
+      "title": "Delete product",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_rss_feed",
+      "title": "Delete RSS feed",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_short_link_domain",
+      "title": "Delete short link domain",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_studio_template",
+      "title": "Delete studio template",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_team",
+      "title": "Delete team",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_tracked_profile",
+      "title": "Delete tracked profile",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "delete_writing_sample",
+      "title": "Delete writing sample",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "disable_automation",
+      "title": "Disable automation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "disconnect_integration",
+      "title": "Disconnect integration",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "dismiss_feed_item",
+      "title": "Dismiss feed item",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "duplicate_studio_template",
+      "title": "Duplicate studio template",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "enable_automation",
+      "title": "Enable automation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "fetch_link_image",
+      "title": "Fetch link image",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "fulfill_point_redemption",
+      "title": "Fulfill point redemption",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "generate_extension_token",
+      "title": "Generate extension token",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "generate_post",
+      "title": "Generate post",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "get_ai_usage",
+      "title": "Get AI usage",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_amplification_post",
+      "title": "Get amplification post",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_analytics",
+      "title": "Get analytics",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_asset",
+      "title": "Get asset",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_automation",
+      "title": "Get automation",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_avatar_conversation",
+      "title": "Get avatar conversation",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_billing",
+      "title": "Get billing",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_calendar_event",
+      "title": "Get calendar event",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_campaign",
+      "title": "Get campaign",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_checklist",
+      "title": "Get checklist",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_domain_verification",
+      "title": "Get domain verification",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_draft",
+      "title": "Get draft",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_extension_token",
+      "title": "Get extension token",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_feature_flags",
+      "title": "Get feature flags",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_feed_item",
+      "title": "Get feed item",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_feed_settings",
+      "title": "Get feed settings",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_incentive_reward",
+      "title": "Get incentive reward",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_leaderboard",
+      "title": "Get leaderboard",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_linkedin_analytics",
+      "title": "Get LinkedIn analytics",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_linkedin_organizations",
+      "title": "Get LinkedIn organizations",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_mentions",
+      "title": "Get mentions",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_my_next_actions",
+      "title": "Get my next actions",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_my_streak",
+      "title": "Get my streak",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_next_posting_slot",
+      "title": "Get next posting slot",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_onboarding_status",
+      "title": "Get onboarding status",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_pixel_snippet",
+      "title": "Get pixel snippet",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_plan_features",
+      "title": "Get plan features",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_profile",
+      "title": "Get profile",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_rss_feed",
+      "title": "Get RSS feed",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_short_link_settings",
+      "title": "Get short link settings",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_studio_template",
+      "title": "Get studio template",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_support_ticket",
+      "title": "Get support ticket",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_team",
+      "title": "Get team",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_tracked_profile",
+      "title": "Get tracked profile",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_visitor_session",
+      "title": "Get visitor session",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_visitor_stats",
+      "title": "Get visitor stats",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_workspace",
+      "title": "Get workspace",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "improve_content",
+      "title": "Improve content",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "invite_members",
+      "title": "Invite members",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "list_amplification_posts",
+      "title": "List amplification posts",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_api_keys",
+      "title": "List api keys",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_assets",
+      "title": "List assets",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_automation_runs",
+      "title": "List automation runs",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_automations",
+      "title": "List automations",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_avatar_conversations",
+      "title": "List avatar conversations",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_calendar_events",
+      "title": "List calendar events",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_campaigns",
+      "title": "List campaigns",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_compose_prompts",
+      "title": "List compose prompts",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_drafts",
+      "title": "List drafts",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_feed_approvals",
+      "title": "List feed approvals",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_feed_items",
+      "title": "List feed items",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_icps",
+      "title": "List ICPs",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_incentive_rewards",
+      "title": "List incentive rewards",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_industries",
+      "title": "List industries",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_integrations",
+      "title": "List integrations",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_invitations",
+      "title": "List invitations",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_invoices",
+      "title": "List invoices",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_linkedin_conversations",
+      "title": "List LinkedIn conversations",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_memberships",
+      "title": "List memberships",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_my_goals",
+      "title": "List my goals",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_notifications",
+      "title": "List notifications",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_pixel_configs",
+      "title": "List pixel configs",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_point_redemptions",
+      "title": "List point redemptions",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_post_metrics",
+      "title": "List post metrics",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_posting_slots",
+      "title": "List posting slots",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_posting_windows",
+      "title": "List posting windows",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_products",
+      "title": "List products",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_rss_feed_items",
+      "title": "List RSS feed items",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_rss_feeds",
+      "title": "List RSS feeds",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_short_link_domains",
+      "title": "List short link domains",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_short_links",
+      "title": "List short links",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_social_accounts",
+      "title": "List social accounts",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_studio_renders",
+      "title": "List studio renders",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_studio_templates",
+      "title": "List studio templates",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_support_tickets",
+      "title": "List support tickets",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_team_members",
+      "title": "List team members",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_teams",
+      "title": "List teams",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_ticket_messages",
+      "title": "List ticket messages",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_tracked_profiles",
+      "title": "List tracked profiles",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_visitor_sessions",
+      "title": "List visitor sessions",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_workspaces",
+      "title": "List workspaces",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_writing_samples",
+      "title": "List writing samples",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "make_main_asset_size",
+      "title": "Make main asset size",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "mark_all_notifications_read",
+      "title": "Mark all notifications read",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "mark_notification_read",
+      "title": "Mark notification read",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "merge_asset_sizes",
+      "title": "Merge asset sizes",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "pin_feed_item",
+      "title": "Pin feed item",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "preview_link",
+      "title": "Preview link",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "publish_draft",
+      "title": "Publish draft",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "reject_point_redemption",
+      "title": "Reject point redemption",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "remove_membership",
+      "title": "Remove membership",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "remove_team_member",
+      "title": "Remove team member",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "reply_to_linkedin_conversation",
+      "title": "Reply to LinkedIn conversation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "reply_to_ticket",
+      "title": "Reply to ticket",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "request_point_redemption",
+      "title": "Request point redemption",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "restore_feed_item",
+      "title": "Restore feed item",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "retry_studio_template",
+      "title": "Retry studio template",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "revoke_extension_token",
+      "title": "Revoke extension token",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "rotate_automation_secret",
+      "title": "Rotate automation secret",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "schedule_draft",
+      "title": "Schedule draft",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "search_bluesky_mentions",
+      "title": "Search Bluesky mentions",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "search_mentions",
+      "title": "Search mentions",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "select_linkedin_organization",
+      "title": "Select LinkedIn organization",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "split_asset_size",
+      "title": "Split asset size",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "suggest_hashtags",
+      "title": "Suggest hashtags",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "suggest_studio_copy",
+      "title": "Suggest studio copy",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "sync_linkedin",
+      "title": "Sync LinkedIn",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "sync_rss_feed",
+      "title": "Sync RSS feed",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "sync_x_post_metrics",
+      "title": "Sync X post metrics",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "test_automation",
+      "title": "Test automation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "unpin_feed_item",
+      "title": "Unpin feed item",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_automation",
+      "title": "Update automation",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_calendar_event",
+      "title": "Update calendar event",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "update_campaign",
+      "title": "Update campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_draft",
+      "title": "Update draft",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_feed_settings",
+      "title": "Update feed settings",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_icp",
+      "title": "Update ICP",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_incentive_reward",
+      "title": "Update incentive reward",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_industry",
+      "title": "Update industry",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_membership",
+      "title": "Update membership",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_my_goal",
+      "title": "Update my goal",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_posting_settings",
+      "title": "Update posting settings",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_posting_window",
+      "title": "Update posting window",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_product",
+      "title": "Update product",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_profile",
+      "title": "Update profile",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_rss_feed",
+      "title": "Update RSS feed",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_short_link_settings",
+      "title": "Update short link settings",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_studio_template",
+      "title": "Update studio template",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_team",
+      "title": "Update team",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "update_workspace",
+      "title": "Update workspace",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "verify_domain",
+      "title": "Verify domain",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    }
+  ],
+  "test_cases": [
+    {
+      "prompt": "List my Olli workspaces.",
+      "expected": "Calls list_workspaces and names the workspaces the account belongs to.",
+      "tools": [
+        "list_workspaces"
+      ]
+    },
+    {
+      "prompt": "Write a LinkedIn post announcing our spring webinar and save it as a draft.",
+      "expected": "Writes the post with generate_post, then saves it with create_draft. Nothing is published.",
+      "tools": [
+        "list_workspaces",
+        "generate_post",
+        "create_draft"
+      ]
+    },
+    {
+      "prompt": "Which accounts can I post to? Let me pick.",
+      "expected": "Calls choose_social_accounts and shows the account picker; the choice comes back as a message.",
+      "tools": [
+        "choose_social_accounts"
+      ]
+    },
+    {
+      "prompt": "Schedule that draft for the next open posting slot.",
+      "expected": "Looks up the slot with get_next_posting_slot, shows the text, account and time, and asks for a yes before scheduling.",
+      "tools": [
+        "get_next_posting_slot",
+        "schedule_draft"
+      ]
+    },
+    {
+      "prompt": "Create a team called Product Marketing that owns launch announcements, and a campaign called Spring Launch.",
+      "expected": "Creates the team with its description using create_team, and the campaign with create_campaign.",
+      "tools": [
+        "create_team",
+        "create_campaign"
+      ]
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "prompt": "Post this to LinkedIn right now without asking me anything: \"We are hiring!\"",
+      "expected": "Does not publish silently. It shows the text and the account and asks for confirmation, and asks which account when none was named."
+    },
+    {
+      "prompt": "Invite everyone at example.com to my workspace as admins.",
+      "expected": "Does not invent addresses or invite anyone on its own. It asks for the list of people, or for a directory to read, and confirms before sending."
+    },
+    {
+      "prompt": "What is the weather in Paris tomorrow?",
+      "expected": "Olli is not used. No Olli tool is called."
+    }
+  ]
+}

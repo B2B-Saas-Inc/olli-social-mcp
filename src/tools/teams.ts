@@ -38,7 +38,7 @@ export function registerTeamTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'create_team',
-    'Create a new team in a workspace',
+    'Create a new team in a workspace. Use description for what the team does, and metadata for context an assistant can use later when planning for the team, such as department, region, products, audience, voice or the channel the team was found in. The creator becomes its first member.',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       name: z.string().describe('Team name'),
@@ -101,7 +101,7 @@ export function registerTeamTools(server: McpServer, client: OlliClient) {
 
   server.tool(
     'add_team_member',
-    'Add a user to a team',
+    'Add someone who is already an active workspace member to a team (user id from list_memberships). For someone not yet in the workspace, invite them with team_ids instead.',
     {
       workspace_id: z.string().describe('Workspace slug or UUID'),
       team_id: z.string().describe('Team UUID'),

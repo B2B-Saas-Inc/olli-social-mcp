@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose social accounts</title>
+<style>
+  :root { color-scheme: light dark; --navy: #244160; --line: rgba(128,128,128,.35); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 2px; }
+  p { margin: 0 0 10px; opacity: .75; }
+  fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+  label { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line);
+          border-radius: 8px; margin-bottom: 6px; cursor: pointer; min-height: 44px; }
+  label:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+  label:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
+  input { width: 18px; height: 18px; flex: none; accent-color: var(--navy); }
+  .who { min-width: 0; }
+  .name { display: block; font-weight: 500; overflow-wrap: anywhere; }
+  .meta { display: block; font-size: 12px; opacity: .75; }
+  button { font: inherit; font-weight: 600; padding: 9px 14px; min-height: 44px; border-radius: 8px; border: 0;
+           background: var(--navy); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  #status { margin: 10px 0 0; }
+  @media (prefers-color-scheme: dark) { :root { --navy: #a0d7e4; } button { color: #10202f; } }
+</style>
+</head>
+<body>
+<h1>Choose where to post</h1>
+<p id="intro">Loading your connected accounts.</p>
+<form id="form" hidden>
+  <div id="groups"></div>
+  <button type="submit" id="submit" disabled>Use selected accounts</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<script>
+(function () {
+  var NETWORKS = { linkedin: 'LinkedIn', twitter: 'X', facebook: 'Facebook', instagram: 'Instagram',
+                   threads: 'Threads', bluesky: 'Bluesky', youtube: 'YouTube' };
+  var nextId = 0, pending = {}, accounts = [];
+  var form = document.getElementById('form'), groups = document.getElementById('groups');
+  var intro = document.getElementById('intro'), status = document.getElementById('status');
+  var submit = document.getElementById('submit');
+
+  function request(method, params) {
+    return new Promise(function (resolve, reject) {
+      var id = ++nextId;
+      pending[id] = { resolve: resolve, reject: reject };
+      parent.postMessage({ jsonrpc: '2.0', id: id, method: method, params: params }, '*');
+    });
+  }
+  function notify(method, params) { parent.postMessage({ jsonrpc: '2.0', method: method, params: params }, '*'); }
+  function resize() { notify('ui/notifications/size-changed', { height: document.documentElement.scrollHeight }); }
+
+  function label(account) {
+    var kind = account.account_type === 'organization' || account.account_type === 'page' ? 'Company page' : 'Personal';
+    return kind + (account.handle ? ' · ' + account.handle : '');
+  }
+
+  function render(result) {
+    var data = result && result.structuredContent;
+    accounts = (data && data.accounts) || [];
+    groups.textContent = '';
+    if (!accounts.length) {
+      intro.textContent = 'No social accounts are connected to this workspace yet. Connect one in Olli under Settings, Integrations.';
+      form.hidden = true; resize(); return;
+    }
+    intro.textContent = 'Tick the accounts to use, then confirm.';
+    var byNetwork = {};
+    accounts.forEach(function (a) { (byNetwork[a.platform] = byNetwork[a.platform] || []).push(a); });
+    Object.keys(byNetwork).forEach(function (platform) {
+      var set = document.createElement('fieldset'), legend = document.createElement('legend');
+      legend.textContent = NETWORKS[platform] || platform;
+      set.appendChild(legend);
+      byNetwork[platform].forEach(function (a) {
+        var row = document.createElement('label'), box = document.createElement('input');
+        var who = document.createElement('span'), name = document.createElement('span'), meta = document.createElement('span');
+        box.type = 'checkbox'; box.value = a.id; box.disabled = !!a.needs_reconnect;
+        who.className = 'who'; name.className = 'name'; meta.className = 'meta';
+        name.textContent = a.name || a.handle || 'Account';
+        meta.textContent = label(a) + (a.needs_reconnect ? ' · needs reconnecting in Olli' : '');
+        who.appendChild(name); who.appendChild(meta); row.appendChild(box); row.appendChild(who); set.appendChild(row);
+      });
+      groups.appendChild(set);
+    });
+    form.hidden = false; update(); resize();
+  }
+
+  function chosen() {
+    var ids = Array.prototype.map.call(form.querySelectorAll('input:checked'), function (box) { return box.value; });
+    return accounts.filter(function (a) { return ids.indexOf(a.id) !== -1; });
+  }
+  function update() { submit.disabled = chosen().length === 0; }
+
+  form.addEventListener('change', update);
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var picked = chosen();
+    if (!picked.length) return;
+    submit.disabled = true;
+    var lines = picked.map(function (a) {
+      return '- ' + (NETWORKS[a.platform] || a.platform) + ': ' + (a.name || a.handle) + ' (social_account_id ' + a.id + ')';
+    });
+    request('ui/message', { role: 'user', content: { type: 'text', text: 'Use these Olli social accounts:\n' + lines.join('\n') } })
+      .then(function () { status.textContent = picked.length + (picked.length === 1 ? ' account' : ' accounts') + ' selected.'; })
+      .catch(function () { status.textContent = 'Could not send your choice. Tell the assistant which accounts to use instead.'; })
+      .then(function () { submit.disabled = false; resize(); });
+  });
+
+  addEventListener('message', function (event) {
+    var message = event.data;
+    if (event.source !== parent || !message || message.jsonrpc !== '2.0') return;
+    if (message.id !== undefined && pending[message.id] && !message.method) {
+      var waiting = pending[message.id]; delete pending[message.id];
+      if (message.error) waiting.reject(message.error); else waiting.resolve(message.result);
+    } else if (message.method === 'ui/notifications/tool-result') {
+      render(message.params);
+    } else if (message.method === 'ui/resource-teardown' && message.id !== undefined) {
+      parent.postMessage({ jsonrpc: '2.0', id: message.id, result: {} }, '*');
+    }
+  });
+
+  request('ui/initialize', {
+    protocolVersion: '2026-01-26', appInfo: { name: 'olli-choose-accounts', version: '1.0.0' }, appCapabilities: {}
+  }).then(function () { notify('ui/notifications/initialized', {}); resize(); })
+    .catch(function () { intro.textContent = 'This assistant cannot show the account picker. Tell it which accounts to use.'; });
+})();
+</script>
+</body>
+</html>

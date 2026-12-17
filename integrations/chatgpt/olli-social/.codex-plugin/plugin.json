@@ -1,0 +1,49 @@
+{
+  "name": "olli-social",
+  "version": "0.5.0",
+  "description": "Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant.",
+  "author": {
+    "name": "Olli Social",
+    "email": "support@ollisocial.com",
+    "url": "https://ollisocial.com"
+  },
+  "homepage": "https://ollisocial.com",
+  "repository": "https://github.com/B2B-Saas-Inc/olli-social-mcp",
+  "license": "MIT",
+  "keywords": [
+    "social media",
+    "linkedin",
+    "scheduling",
+    "campaigns",
+    "marketing",
+    "content calendar"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Olli Social",
+    "shortDescription": "Plan and publish social posts",
+    "longDescription": "Olli Social is where a marketing team plans and publishes its social posts. This connects your assistant to your Olli workspace, so you can do that work in conversation.\n\nWhat you can do:\n- Write a post in your brand voice, choose the accounts it goes to, and publish it, schedule it or save it as a draft.\n- Schedule a batch of posts across the calendar, using your workspace's posting windows and open slots.\n- Score a draft before it goes out, and report how posts and campaigns performed.\n- Turn a launch brief from another tool, such as a Linear project or a Notion page, into a campaign with posts.\n- Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.\n- Plan a whole quarter of launches and social releases.\n\nThe assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under \"Connect with an agent\".\n\nYou need an Olli Social account on a Team or Custom plan.",
+    "developerName": "Olli Social",
+    "category": "Marketing",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://ollisocial.com",
+    "supportURL": "mailto:support@ollisocial.com",
+    "privacyPolicyURL": "https://ollisocial.com/privacy",
+    "termsOfServiceURL": "https://ollisocial.com/terms",
+    "defaultPrompt": [
+      "Write a LinkedIn post about our new feature and schedule it for the next open slot",
+      "How did our posts perform over the last 30 days, and what should we change?",
+      "Create a campaign from our launch brief and draft the first week of posts"
+    ],
+    "brandColor": "#244160",
+    "composerIcon": "./assets/icon-64.png",
+    "logo": "./assets/logo.png",
+    "screenshots": [
+      "./assets/screenshot-account-picker.png"
+    ]
+  }
+}

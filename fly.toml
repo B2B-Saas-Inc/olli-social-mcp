@@ -1,0 +1,20 @@
+app = "olli-social-mcp"
+primary_region = "iad"
+
+[env]
+  OLLI_MCP_PUBLIC_URL = "https://mcp.ollisocial.com"
+  OLLI_BASE_URL = "https://api.ollisocial.com/v1"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"

@@ -1,6 +1,13 @@
 # @b2b-saas-inc/olli-mcp-server
 
-MCP server for [Olli Social](https://ollisocial.com) — lets LLMs manage your social presence via API key.
+MCP server for [Olli Social](https://ollisocial.com). It lets an AI assistant write, schedule and publish posts, run campaigns and set up teams in your Olli workspace.
+
+There are two ways to use it:
+
+- **Hosted**, at `https://mcp.ollisocial.com/mcp`. Nothing to install: add the address to your assistant and sign in to Olli when it asks. This is what the Claude and ChatGPT plugins use. See [Hosted server](#hosted-server).
+- **On your computer**, with an API key. See [Installation](#installation).
+
+The plugin packages for Claude and ChatGPT, and how to submit them, are in [`integrations/`](integrations/README.md).
 
 The server collects usage analytics. [Analytics](#analytics) lists what is sent and how to turn it off.
 
@@ -36,6 +43,43 @@ Generate an API key in your Olli Social profile settings under **API Keys**.
 | `DO_NOT_TRACK` | No | Unset. Set to `1` to turn analytics off. |
 | `OLLI_MCP_POSTHOG_KEY` | No | The project token of Olli Social's PostHog project |
 | `OLLI_MCP_POSTHOG_HOST` | No | `https://us.i.posthog.com` |
+
+## Hosted server
+
+`olli-mcp-http` (or `npm run start:http`) serves the same tools over Streamable HTTP at `/mcp`, for many people at once. It holds no keys and keeps no sessions. Each request carries the caller's own Olli access token, which the server passes to the Olli API, so every call runs with that person's role.
+
+A request without a valid token gets a `401` that points the assistant to `/.well-known/oauth-protected-resource`, which names Olli's API as the authorization server. The assistant registers itself there, the person signs in to Olli and approves, and the assistant comes back with a token. Tokens last an hour and are refreshed; a person can disconnect an assistant in Olli under **Connect with an agent**.
+
+| Variable | Default | |
+|---|---|---|
+| `PORT` | `8080` | |
+| `OLLI_MCP_PUBLIC_URL` | `https://mcp.ollisocial.com` | The address people reach this server at |
+| `OLLI_BASE_URL` | `https://api.ollisocial.com/v1` | The Olli API |
+| `OLLI_AUTH_SERVER` | The origin of `OLLI_BASE_URL` | Where assistants register and get tokens |
+| `OPENAI_APPS_CHALLENGE` | Unset | The domain verification token from OpenAI, served at `/.well-known/openai-apps-challenge` |
+
+The hosted server differs from the local one in two ways. It leaves out the four tools that read a file from the machine it runs on (`upload_workspace_logo`, `upload_asset`, `create_studio_template`, `save_studio_render`), and it sends no usage analytics.
+
+`Dockerfile` and `fly.toml` deploy it to Fly.io: `fly deploy`. `GET /health` answers `200` when it is up.
+
+## Commands
+
+The server offers eight prompts, which assistants show as commands. The plugins ship the same eight as skills.
+
+| Command | What it does |
+|---|---|
+| `new-post` | Write a post, choose the accounts it goes to, and publish, schedule or save it as a draft |
+| `schedule-posts` | Plan several posts across the calendar, using the workspace posting windows and open slots |
+| `analyze` | Score a draft or published post and suggest improvements |
+| `performance` | Report how posts and campaigns performed over a period |
+| `choose-platforms` | Pick which connected social accounts in a workspace to post to |
+| `campaign-from-context` | Turn a launch brief from another tool (Linear, Notion, Drive, Slack) into a campaign with posts |
+| `setup-teams` | Create teams with context, sort coworkers into them from a directory or Slack, and invite them |
+| `plan-quarter` | Plan a quarter of launches and social releases |
+
+`choose_social_accounts` shows a picker of the workspace's connected accounts in assistants that support MCP Apps, and a plain list elsewhere. `invite_members` invites up to 50 people in one call, each with a role and teams.
+
+Every tool carries a title and the `readOnlyHint`, `destructiveHint` and `openWorldHint` annotations. Tools that publish, schedule, send or delete are marked destructive, so assistants ask before running them.
 
 ## Limits
 
@@ -94,7 +138,7 @@ While analytics are on:
 - Each tool gains a `context` argument where the agent states why it is calling. It is removed before the tool runs.
 - A `get_more_tools` tool lets the agent report a capability this server lacks. Its description of that gap is sent as the intent.
 
-## Tools (200)
+## Tools (203)
 
 The table lists the main ones. Some need a plan or a module: posting to X, own short link domains, Studio and visitor sessions need the Team or Custom plan, and the Feed needs its module. Otherwise the API refuses them with a message that the tools pass on.
 
