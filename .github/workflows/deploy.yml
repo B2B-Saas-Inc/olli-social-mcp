@@ -1,0 +1,47 @@
+# Tests every push and pull request, and deploys the hosted server
+# (olli-mcp-http, https://mcp.ollisocial.com/mcp) to Fly.io from main.
+#
+# Needs one repository secret, FLY_API_TOKEN: a Fly token that may create and
+# deploy apps in the organization (`fly tokens create org`). The app's own
+# deploy token cannot create the app on the first run.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+
+  deploy:
+    name: Deploy hosted server
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency: deploy-hosted
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Create the app on the first run
+        run: flyctl status --app olli-social-mcp >/dev/null 2>&1 || flyctl apps create olli-social-mcp --org "$FLY_ORG"
+      - run: flyctl deploy --remote-only
+      - name: Ask for the certificate on the first run
+        run: flyctl certs show mcp.ollisocial.com --app olli-social-mcp >/dev/null 2>&1 || flyctl certs add mcp.ollisocial.com --app olli-social-mcp
