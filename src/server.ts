@@ -38,7 +38,7 @@ import { registerPeopleTools } from './tools/people.js'
 import { registerAccountPickerTools } from './tools/account_picker.js'
 
 export const SERVER_NAME = 'olli'
-export const SERVER_VERSION = '0.5.0'
+export const SERVER_VERSION = '0.5.1'
 
 /**
  * Tools that read a file from the machine the server runs on. That is the
