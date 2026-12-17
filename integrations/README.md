@@ -18,10 +18,10 @@ Do not edit the generated folders by hand. Change `listing.mjs` or `src/prompts.
 
 Both galleries review a live server, so these come first.
 
-1. **Ship the Olli API changes** (the `olli-social-app` repository): run the two migrations and deploy. Set `API_PUBLIC_URL=https://api.ollisocial.com` on the API if it is not the address Rails already sees. Check `https://api.ollisocial.com/.well-known/oauth-authorization-server` answers.
-2. **Deploy the hosted server**: `fly launch --no-deploy --copy-config` once, then `fly deploy`, from the root of this repository. Point `mcp.ollisocial.com` at it (`fly certs add mcp.ollisocial.com`, then the DNS record Fly names). Check `https://mcp.ollisocial.com/health` answers `200`.
+1. **The Olli API** must serve the sign-in endpoints. Check `https://api.ollisocial.com/.well-known/oauth-authorization-server` answers.
+2. **The hosted server** must be up. The "Test and deploy" workflow deploys it to Fly.io on every push to `main`; it needs the `FLY_API_TOKEN` repository secret (an organization deploy token). Check `https://mcp.ollisocial.com/health` answers `200`. The `mcp` DNS records point straight at Fly: if the domain is on Cloudflare, keep them "DNS only", or Fly cannot renew the certificate.
 3. **Try it yourself**: in Claude, Settings, Connectors, Add custom connector, `https://mcp.ollisocial.com/mcp`. Sign in, approve, and ask it to list your workspaces.
-4. **Confirm the addresses in `listing.mjs`**. The privacy and terms addresses (`https://ollisocial.com/privacy`, `https://ollisocial.com/terms`) are assumed. Both galleries reject a listing whose links do not load. The copyright holder in `LICENSE` is "Olli Social"; change `developer` if the legal name differs.
+4. **Check the addresses in `listing.mjs`** still load. Both galleries reject a listing whose links do not. The copyright holder in `LICENSE` is "Olli Social"; change `developer` if the legal name differs.
 5. **Make a test account** for reviewers: a workspace on a Team plan with at least one connected social account that is safe to post to, and some published posts so analytics has data. Both forms ask for its sign-in details.
 
 ## Claude
