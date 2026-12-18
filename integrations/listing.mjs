@@ -45,6 +45,11 @@ You need an Olli Social account on a Team or Custom plan.`,
     privacy: 'https://ollisocial.com/privacy',
     terms: 'https://ollisocial.com/terms',
     repository: 'https://github.com/B2B-Saas-Inc/olli-social-mcp',
+    // Where assistants sign people in. These match what the API publishes at
+    // https://api.ollisocial.com/.well-known/oauth-authorization-server.
+    authorize: 'https://app.ollisocial.com/oauth/authorize',
+    token: 'https://api.ollisocial.com/oauth/token',
+    register: 'https://api.ollisocial.com/oauth/register',
     signup: 'https://app.ollisocial.com/signup',
   },
 
