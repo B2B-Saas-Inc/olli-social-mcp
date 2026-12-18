@@ -18,11 +18,8 @@ const WRITES_DESPITE_NAME = new Set(['check_short_link_domain'])
 /** Names that remove something or cut off access. */
 const DESTRUCTIVE = /^(delete|remove|disconnect|revoke|rotate)_/
 
-/**
- * Updates that replace settings people rely on: a member's role, the account's own
- * details, a shared template. The earlier value is gone once they run.
- */
-const OVERWRITES = new Set(['update_workspace', 'update_membership', 'update_profile', 'update_studio_template'])
+/** An update replaces what was there, and the earlier value cannot be brought back. */
+const OVERWRITES = /^update_/
 
 /** Tools that look up a domain's public DNS records. */
 const CHECKS_DNS = new Set(['verify_domain', 'check_short_link_domain'])
@@ -66,7 +63,7 @@ export function annotationsFor(name: string): ToolAnnotations {
   return {
     title: titleFor(name),
     readOnlyHint: readOnly,
-    destructiveHint: !readOnly && (DESTRUCTIVE.test(name) || OVERWRITES.has(name) || sends),
+    destructiveHint: !readOnly && (DESTRUCTIVE.test(name) || OVERWRITES.test(name) || sends),
     idempotentHint: readOnly,
     openWorldHint: sends || CHECKS_DNS.has(name) || OPEN_WORLD.test(name),
   }
@@ -84,6 +81,9 @@ export function annotateTools(server: McpServer): void {
   const tools = (server as unknown as { _registeredTools: Record<string, RegisteredToolHandle> })._registeredTools
   for (const [name, tool] of Object.entries(tools)) {
     const derived = annotationsFor(name)
-    tool.update({ title: tool.title ?? derived.title, annotations: { ...derived, ...tool.annotations } })
+    const annotations = { ...derived, ...tool.annotations }
+    // Holds for every update, including tools that set their own hints.
+    if (OVERWRITES.test(name)) annotations.destructiveHint = true
+    tool.update({ title: tool.title ?? derived.title, annotations })
   }
 }

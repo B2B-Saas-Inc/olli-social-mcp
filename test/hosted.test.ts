@@ -161,6 +161,9 @@ test('every tool has a title and explicit hints, and the risky ones ask first', 
   for (const name of ['update_workspace', 'update_membership', 'update_profile', 'update_studio_template', 'rotate_automation_secret']) {
     assert.equal(hints(name).destructiveHint, true, name)
   }
+  for (const tool of tools.filter((tool) => tool.name.startsWith('update_'))) {
+    assert.equal(tool.annotations!.destructiveHint, true, tool.name)
+  }
   for (const name of ['verify_domain', 'check_short_link_domain']) {
     assert.deepEqual([hints(name).readOnlyHint, hints(name).openWorldHint], [false, true], name)
   }
