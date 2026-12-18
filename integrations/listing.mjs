@@ -39,6 +39,8 @@ You need an Olli Social account on a Team or Custom plan.`,
     website: 'https://ollisocial.com',
     docs: 'https://ollisocial.com/docs',
     support: 'mailto:support@ollisocial.com',
+    // ChatGPT accepts only an HTTPS address for support; this is the Help Center.
+    supportPage: 'https://ollisocial.com/docs',
     supportEmail: 'support@ollisocial.com',
     privacy: 'https://ollisocial.com/privacy',
     terms: 'https://ollisocial.com/terms',
