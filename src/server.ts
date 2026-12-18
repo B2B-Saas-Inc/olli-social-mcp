@@ -47,6 +47,27 @@ export const SERVER_VERSION = '0.5.1'
  */
 export const LOCAL_FILE_TOOLS = ['upload_workspace_logo', 'upload_asset', 'create_studio_template', 'save_studio_render']
 
+/**
+ * Tools left off the hosted server because assistant directories do not list them:
+ * one ranks named coworkers, and the rest follow people who are not told about it
+ * (profiles under watch, visitors to a website). They stay available to someone who
+ * runs the server themselves.
+ */
+export const SELF_HOSTED_ONLY_TOOLS = [
+  'get_leaderboard',
+  'list_tracked_profiles',
+  'get_tracked_profile',
+  'create_tracked_profile',
+  'delete_tracked_profile',
+  'list_pixel_configs',
+  'create_pixel_config',
+  'delete_pixel_config',
+  'get_pixel_snippet',
+  'list_visitor_sessions',
+  'get_visitor_session',
+  'get_visitor_stats',
+]
+
 export interface BuildOptions {
   /** True on the hosted server, which serves many people over HTTP. */
   hosted?: boolean
@@ -100,15 +121,15 @@ export function buildServer(client: OlliClient, { hosted = false }: BuildOptions
   registerPeopleTools(server, client)
   registerAccountPickerTools(server, client)
 
-  if (hosted) removeLocalFileTools(server)
+  if (hosted) removeTools(server, [...LOCAL_FILE_TOOLS, ...SELF_HOSTED_ONLY_TOOLS])
   registerPrompts(server)
   annotateTools(server)
   return server
 }
 
-function removeLocalFileTools(server: McpServer): void {
+function removeTools(server: McpServer, names: string[]): void {
   const tools = (server as unknown as { _registeredTools: Record<string, { remove(): void }> })._registeredTools
-  for (const name of LOCAL_FILE_TOOLS) {
+  for (const name of names) {
     if (!tools[name]) throw new Error(`${name} is not a registered tool`)
     tools[name].remove()
   }

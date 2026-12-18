@@ -13,7 +13,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { OlliClient } from '../src/client.js'
 import { createHostedServer } from '../src/hosted.js'
 import { COMMANDS } from '../src/prompts.js'
-import { buildServer, LOCAL_FILE_TOOLS } from '../src/server.js'
+import { buildServer, LOCAL_FILE_TOOLS, SELF_HOSTED_ONLY_TOOLS } from '../src/server.js'
 
 const API = 'http://olli.invalid/v1'
 const realFetch = globalThis.fetch
@@ -124,6 +124,7 @@ test('a signed-in client calls tools with its own token and gets no local-file t
   const { tools } = await client.listTools()
   const names = new Set(tools.map((tool) => tool.name))
   for (const name of LOCAL_FILE_TOOLS) assert.ok(!names.has(name), `${name} is offered by the hosted server`)
+  for (const name of SELF_HOSTED_ONLY_TOOLS) assert.ok(!names.has(name), `${name} is offered by the hosted server`)
   assert.ok(names.has('create_social_post'))
 
   calls.length = 0

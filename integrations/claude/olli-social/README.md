@@ -12,7 +12,7 @@ What you can do:
 - Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.
 - Plan a whole quarter of launches and social releases.
 
-The assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under "Connect with an agent".
+The assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under "Connect with an agent". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.
 
 You need an Olli Social account on a Team or Custom plan.
 
@@ -23,6 +23,19 @@ In Claude Code:
 ```
 /plugin install olli-social --marketplace B2B-Saas-Inc/olli-social-mcp
 ```
+
+## What it can do in your name
+
+The plugin's server acts as you, with your role in each workspace, and can do no more than you can in Olli. Its tools can:
+
+- **Publish and schedule.** Publish a post to your connected LinkedIn, X, Facebook, Instagram, Threads, Bluesky and YouTube accounts, schedule one for later, and approve a held draft so it goes out.
+- **Send.** Send workspace invitations by email, reply in your LinkedIn conversations, and open or reply to a support ticket with Olli.
+- **Create and change.** Create and edit drafts, campaigns, calendar entries, teams, automations, assets, brand settings and workspace settings.
+- **Delete.** Delete drafts, campaigns, calendar entries, teams, assets, automations, feeds, templates and similar records in your workspace.
+- **Change access.** Invite and remove members, change a member's role, create and delete API keys, disconnect a social account, and replace an automation's signing secret.
+- **Read.** Read your workspace: posts and their numbers, campaigns, the calendar, teams and members, settings, and your plan and invoices.
+
+Tools that publish, send, delete or change access are marked as such, so your assistant asks you before it runs them. It cannot make payments or change your plan. It does not rank or score your coworkers, and it does not follow other people or the visitors to your website.
 
 ## Commands
 
