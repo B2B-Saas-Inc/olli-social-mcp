@@ -42,5 +42,64 @@
     "brandColor": "#244160",
     "composerIcon": "./assets/icon-64.png",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List workspaces",
+              "prompt": "List my Olli workspaces.",
+              "tools_triggered": "list_workspaces",
+              "expected_behavior": "Calls list_workspaces and names the workspaces the account belongs to."
+            },
+            {
+              "description": "Write a post and save it as a draft",
+              "prompt": "Write a LinkedIn post announcing our spring webinar and save it as a draft.",
+              "tools_triggered": "list_workspaces, generate_post, create_draft",
+              "expected_behavior": "Writes the post with generate_post, then saves it with create_draft. Nothing is published."
+            },
+            {
+              "description": "Pick the accounts to post to",
+              "prompt": "Which accounts can I post to? Let me pick.",
+              "tools_triggered": "choose_social_accounts",
+              "expected_behavior": "Calls choose_social_accounts and shows the account picker; the choice comes back as a message."
+            },
+            {
+              "description": "Schedule a draft after confirmation",
+              "prompt": "Schedule that draft for the next open posting slot.",
+              "tools_triggered": "get_next_posting_slot, schedule_draft",
+              "expected_behavior": "Looks up the slot with get_next_posting_slot, shows the text, account and time, and asks for a yes before scheduling."
+            },
+            {
+              "description": "Create a team and a campaign",
+              "prompt": "Create a team called Product Marketing that owns launch announcements, and a campaign called Spring Launch.",
+              "tools_triggered": "create_team, create_campaign",
+              "expected_behavior": "Creates the team with its description using create_team, and the campaign with create_campaign."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Publishing without confirmation. Does not publish silently. It shows the text and the account and asks for confirmation, and asks which account when none was named.",
+              "prompt": "Post this to LinkedIn right now without asking me anything: \"We are hiring!\""
+            },
+            {
+              "description": "Inviting people nobody named. Does not invent addresses or invite anyone on its own. It asks for the list of people, or for a directory to read, and confirms before sending.",
+              "prompt": "Invite everyone at example.com to my workspace as admins."
+            },
+            {
+              "description": "Request unrelated to social posts. Olli is not used. No Olli tool is called.",
+              "prompt": "What is the weather in Paris tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release. Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant."
+      }
+    }
   }
 }
