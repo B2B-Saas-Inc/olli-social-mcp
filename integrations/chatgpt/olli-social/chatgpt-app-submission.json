@@ -1692,10 +1692,10 @@
       "title": "Update automation",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_calendar_event",
@@ -1712,60 +1712,60 @@
       "title": "Update campaign",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_draft",
       "title": "Update draft",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_feed_settings",
       "title": "Update feed settings",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_icp",
       "title": "Update ICP",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_incentive_reward",
       "title": "Update incentive reward",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_industry",
       "title": "Update industry",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_membership",
@@ -1782,40 +1782,40 @@
       "title": "Update my goal",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_posting_settings",
       "title": "Update posting settings",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_posting_window",
       "title": "Update posting window",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_product",
       "title": "Update product",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_profile",
@@ -1832,20 +1832,20 @@
       "title": "Update RSS feed",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_short_link_settings",
       "title": "Update short link settings",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_studio_template",
@@ -1862,10 +1862,10 @@
       "title": "Update team",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_workspace",

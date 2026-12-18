@@ -61,7 +61,7 @@ The assistant acts as you, with your role in each workspace. It shows you the te
 
 ## Tools
 
-The hosted server has 187 tools: 76 read-only, 42 that publish, send or remove and so ask first, and 69 that create or edit. Every tool carries a title and all three hints. The full list with a justification for each is in `integrations/chatgpt/olli-social/chatgpt-app-submission.json`.
+The hosted server has 187 tools: 76 read-only, 56 that publish, send or remove and so ask first, and 55 that create or edit. Every tool carries a title and all three hints. The full list with a justification for each is in `integrations/chatgpt/olli-social/chatgpt-app-submission.json`.
 
 ## Test cases for reviewers
 
