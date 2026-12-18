@@ -157,6 +157,12 @@ test('every tool has a title and explicit hints, and the risky ones ask first', 
     )
   }
   assert.equal(hints('create_draft').destructiveHint, false)
+  for (const name of ['update_workspace', 'update_membership', 'update_profile', 'update_studio_template', 'rotate_automation_secret']) {
+    assert.equal(hints(name).destructiveHint, true, name)
+  }
+  for (const name of ['verify_domain', 'check_short_link_domain']) {
+    assert.deepEqual([hints(name).readOnlyHint, hints(name).openWorldHint], [false, true], name)
+  }
   for (const name of LOCAL_FILE_TOOLS) assert.ok(tools.some((tool) => tool.name === name), `${name} is missing locally`)
 })
 
