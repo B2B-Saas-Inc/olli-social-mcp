@@ -118,7 +118,7 @@ export function createHostedServer(config: HostedConfig) {
     bearer_methods_supported: ['header'],
     scopes_supported: ['olli'],
     resource_name: 'Olli Social',
-    resource_documentation: 'https://docs.ollisocial.com',
+    resource_documentation: 'https://ollisocial.com/docs',
   }
 
   async function handleMcp(req: IncomingMessage, res: ServerResponse) {

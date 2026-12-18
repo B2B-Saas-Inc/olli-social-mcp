@@ -37,7 +37,7 @@ The plugin connects to Olli's hosted MCP server at `https://mcp.ollisocial.com/m
 
 ## Help
 
-- Documentation: https://docs.ollisocial.com
+- Documentation: https://ollisocial.com/docs
 - Support: support@ollisocial.com
 - Privacy: https://ollisocial.com/privacy
 - Terms: https://ollisocial.com/terms
