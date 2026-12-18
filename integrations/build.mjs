@@ -231,7 +231,6 @@ write(join(chatgpt, '.mcp.json'), {
             authorizationUrl: urls.authorize,
             tokenUrl: urls.token,
             registrationUrl: urls.register,
-            scopes: ['olli'],
             client: { mode: 'dcr' },
           },
         },

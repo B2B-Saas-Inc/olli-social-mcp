@@ -10,9 +10,6 @@
             "authorizationUrl": "https://app.ollisocial.com/oauth/authorize",
             "tokenUrl": "https://api.ollisocial.com/oauth/token",
             "registrationUrl": "https://api.ollisocial.com/oauth/register",
-            "scopes": [
-              "olli"
-            ],
             "client": {
               "mode": "dcr"
             }
