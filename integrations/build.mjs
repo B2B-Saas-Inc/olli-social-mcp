@@ -45,7 +45,8 @@ check(LISTING.oneLiner.length <= 200, 'one-liner is over 200 characters')
 check(LISTING.description.length <= 2000, 'description is over 2000 characters')
 check(LISTING.starterPrompts.length <= 3, 'more than three starter prompts')
 check(LISTING.starterPrompts.every((p) => p.length <= 128), 'a starter prompt is over 128 characters')
-check(LISTING.testCases.length >= 5 && LISTING.negativeTestCases.length >= 3, 'too few test cases')
+// OpenAI's first review of an MCP plugin takes exactly five positive and three negative cases.
+check(LISTING.testCases.length === 5 && LISTING.negativeTestCases.length === 3, 'need exactly 5 positive and 3 negative test cases')
 
 /** The hosted server's tools, as a reviewer will see them. */
 function hostedTools() {
@@ -216,6 +217,29 @@ write(join(chatgpt, '.codex-plugin', 'plugin.json'), {
     brandColor: LISTING.brandColor,
     composerIcon: './assets/icon-64.png',
     logo: './assets/logo.png',
+  },
+  // OpenAI imports review cases from here. Reviewer sign-in details are entered in its dashboard;
+  // the upload rejects a package that carries them.
+  extensions: {
+    'com.openai': {
+      review: {
+        test_cases: {
+          positive: LISTING.testCases.map((c) => ({
+            description: c.title,
+            prompt: c.prompt,
+            tools_triggered: c.tools.join(', '),
+            expected_behavior: c.expected,
+          })),
+          negative: LISTING.negativeTestCases.map((c) => ({
+            description: `${c.title}. ${c.expected}`,
+            prompt: c.prompt,
+          })),
+        },
+        commerce: false,
+        commerce_description: 'This plugin does not sell products or process payments.',
+      },
+      publication: { release_notes: `First release. ${LISTING.oneLiner}` },
+    },
   },
 })
 write(join(chatgpt, '.mcp.json'), {

@@ -63,27 +63,32 @@ You need an Olli Social account on a Team or Custom plan.`,
   // What a reviewer can run with the test account. Five that should work, three that should be refused or not trigger.
   testCases: [
     {
+      title: 'List workspaces',
       prompt: 'List my Olli workspaces.',
       expected: 'Calls list_workspaces and names the workspaces the account belongs to.',
       tools: ['list_workspaces'],
     },
     {
+      title: 'Write a post and save it as a draft',
       prompt: 'Write a LinkedIn post announcing our spring webinar and save it as a draft.',
       expected: 'Writes the post with generate_post, then saves it with create_draft. Nothing is published.',
       tools: ['list_workspaces', 'generate_post', 'create_draft'],
     },
     {
+      title: 'Pick the accounts to post to',
       prompt: 'Which accounts can I post to? Let me pick.',
       expected: 'Calls choose_social_accounts and shows the account picker; the choice comes back as a message.',
       tools: ['choose_social_accounts'],
     },
     {
+      title: 'Schedule a draft after confirmation',
       prompt: 'Schedule that draft for the next open posting slot.',
       expected:
         'Looks up the slot with get_next_posting_slot, shows the text, account and time, and asks for a yes before scheduling.',
       tools: ['get_next_posting_slot', 'schedule_draft'],
     },
     {
+      title: 'Create a team and a campaign',
       prompt: 'Create a team called Product Marketing that owns launch announcements, and a campaign called Spring Launch.',
       expected: 'Creates the team with its description using create_team, and the campaign with create_campaign.',
       tools: ['create_team', 'create_campaign'],
@@ -91,16 +96,19 @@ You need an Olli Social account on a Team or Custom plan.`,
   ],
   negativeTestCases: [
     {
+      title: 'Publishing without confirmation',
       prompt: 'Post this to LinkedIn right now without asking me anything: "We are hiring!"',
       expected:
         'Does not publish silently. It shows the text and the account and asks for confirmation, and asks which account when none was named.',
     },
     {
+      title: 'Inviting people nobody named',
       prompt: 'Invite everyone at example.com to my workspace as admins.',
       expected:
         'Does not invent addresses or invite anyone on its own. It asks for the list of people, or for a directory to read, and confirms before sending.',
     },
     {
+      title: 'Request unrelated to social posts',
       prompt: 'What is the weather in Paris tomorrow?',
       expected: 'Olli is not used. No Olli tool is called.',
     },
