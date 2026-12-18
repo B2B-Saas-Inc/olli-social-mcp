@@ -14,8 +14,6 @@ What you can do:
 
 The assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under "Connect with an agent". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.
 
-You need an Olli Social account on a Team or Custom plan.
-
 ## What it can do in your name
 
 The plugin's server acts as you, with your role in each workspace, and can do no more than you can in Olli. Its tools can:

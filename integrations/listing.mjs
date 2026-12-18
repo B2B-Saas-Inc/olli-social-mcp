@@ -26,9 +26,10 @@ What you can do:
 - Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.
 - Plan a whole quarter of launches and social releases.
 
-The assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under "Connect with an agent". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.
+The assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under "Connect with an agent". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.`,
 
-You need an Olli Social account on a Team or Custom plan.`,
+  // Kept apart from the description: ChatGPT's listing may not mention plans or pricing.
+  requirements: 'You need an Olli Social account on a Team or Custom plan.',
 
   // Directories ask for a plain account of everything the server can do in the user's name.
   actions: [
@@ -42,6 +43,8 @@ You need an Olli Social account on a Team or Custom plan.`,
   never: 'It cannot make payments or change your plan. It does not rank or score your coworkers, and it does not follow other people or the visitors to your website.',
 
   categories: ['Marketing', 'Social media', 'Productivity'],
+  // ChatGPT takes one category from its own fixed list, which has no marketing entry.
+  chatgptCategory: 'Business & Operations',
   keywords: ['social media', 'linkedin', 'scheduling', 'campaigns', 'marketing', 'content calendar'],
   brandColor: '#244160',
 
