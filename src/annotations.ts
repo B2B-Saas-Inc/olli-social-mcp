@@ -12,8 +12,20 @@ import type { ToolAnnotations } from '@modelcontextprotocol/sdk/types.js'
 const READ_ONLY = /^(list|get|search|preview|check)_/
 const READ_ONLY_NAMES = new Set(['choose_social_accounts'])
 
+/** Named like a read, but it makes the domain active once its DNS is ready. */
+const WRITES_DESPITE_NAME = new Set(['check_short_link_domain'])
+
 /** Names that remove something or cut off access. */
 const DESTRUCTIVE = /^(delete|remove|disconnect|revoke|rotate)_/
+
+/**
+ * Updates that replace settings people rely on: a member's role, the account's own
+ * details, a shared template. The earlier value is gone once they run.
+ */
+const OVERWRITES = new Set(['update_workspace', 'update_membership', 'update_profile', 'update_studio_template'])
+
+/** Tools that look up a domain's public DNS records. */
+const CHECKS_DNS = new Set(['verify_domain', 'check_short_link_domain'])
 
 /**
  * Tools that put something in public or send it to a person. A published post
@@ -49,14 +61,14 @@ export function titleFor(name: string): string {
 }
 
 export function annotationsFor(name: string): ToolAnnotations {
-  const readOnly = READ_ONLY.test(name) || READ_ONLY_NAMES.has(name)
+  const readOnly = (READ_ONLY.test(name) || READ_ONLY_NAMES.has(name)) && !WRITES_DESPITE_NAME.has(name)
   const sends = SENDS.has(name)
   return {
     title: titleFor(name),
     readOnlyHint: readOnly,
-    destructiveHint: !readOnly && (DESTRUCTIVE.test(name) || sends),
+    destructiveHint: !readOnly && (DESTRUCTIVE.test(name) || OVERWRITES.has(name) || sends),
     idempotentHint: readOnly,
-    openWorldHint: sends || OPEN_WORLD.test(name),
+    openWorldHint: sends || CHECKS_DNS.has(name) || OPEN_WORLD.test(name),
   }
 }
 

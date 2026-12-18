@@ -101,11 +101,11 @@
       "name": "check_short_link_domain",
       "title": "Check short link domain",
       "annotations": {
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
     },
     {
       "name": "choose_social_accounts",
@@ -1682,10 +1682,10 @@
       "title": "Rotate automation secret",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "schedule_draft",
@@ -1892,10 +1892,10 @@
       "title": "Update membership",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_my_goal",
@@ -1942,10 +1942,10 @@
       "title": "Update profile",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_rss_feed",
@@ -1972,10 +1972,10 @@
       "title": "Update studio template",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "update_team",
@@ -1992,10 +1992,10 @@
       "title": "Update workspace",
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "openWorldHint": false
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "verify_domain",
@@ -2003,9 +2003,9 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
-        "openWorldHint": false
+        "openWorldHint": true
       },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+      "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
     }
   ],
   "test_cases": [

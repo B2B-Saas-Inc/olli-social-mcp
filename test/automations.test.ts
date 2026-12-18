@@ -113,8 +113,8 @@ test('reads are read-only, delete is destructive, and anything that lets posts g
     assert.equal(hints[name]?.readOnlyHint, true, name)
   }
   assert.deepEqual(
-    tools.filter((tool) => tool.annotations?.destructiveHint).map((tool) => tool.name),
-    ['delete_automation'],
+    tools.filter((tool) => tool.annotations?.destructiveHint).map((tool) => tool.name).sort(),
+    ['delete_automation', 'rotate_automation_secret'],
   )
   assert.deepEqual(
     tools.filter((tool) => tool.annotations?.openWorldHint).map((tool) => tool.name).sort(),

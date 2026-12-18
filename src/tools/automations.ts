@@ -158,7 +158,8 @@ export function registerAutomationTools(server: McpServer, client: OlliClient) {
       description:
         "Replace a webhook automation's signing secret (admins only). The old one stops working at once. The new secret is returned once, in meta.webhook_secret: give it to the user and do not repeat it.",
       inputSchema: z.object({ workspace_id: workspace, automation_id: id }).strict(),
-      annotations: WRITE,
+      // The old secret stops working at once and cannot be brought back.
+      annotations: { ...WRITE, destructiveHint: true },
     },
     async ({ workspace_id, automation_id }) =>
       json(await client.post(`${automations(workspace_id)}/${automation_id}/rotate_secret`, {})),

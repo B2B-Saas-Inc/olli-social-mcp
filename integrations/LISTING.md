@@ -61,7 +61,7 @@ You need an Olli Social account on a Team or Custom plan.
 
 ## Tools
 
-The hosted server has 199 tools: 85 read-only, 39 that publish, send or remove and so ask first, and 75 that create or edit. Every tool carries a title and all three hints. The full list with a justification for each is in `integrations/chatgpt/olli-social/chatgpt-app-submission.json`.
+The hosted server has 199 tools: 84 read-only, 44 that publish, send or remove and so ask first, and 71 that create or edit. Every tool carries a title and all three hints. The full list with a justification for each is in `integrations/chatgpt/olli-social/chatgpt-app-submission.json`.
 
 ## Test cases for reviewers
 
