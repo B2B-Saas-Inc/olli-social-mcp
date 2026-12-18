@@ -216,7 +216,6 @@ write(join(chatgpt, '.codex-plugin', 'plugin.json'), {
     brandColor: LISTING.brandColor,
     composerIcon: './assets/icon-64.png',
     logo: './assets/logo.png',
-    screenshots: ['./assets/screenshot-account-picker.png'],
   },
 })
 write(join(chatgpt, '.mcp.json'), {
@@ -234,7 +233,7 @@ for (const command of COMMANDS) {
 }
 cpSync(join(here, 'assets', 'icon-512.png'), join(chatgpt, 'assets', 'logo.png'))
 cpSync(join(here, 'assets', 'icon-64.png'), join(chatgpt, 'assets', 'icon-64.png'))
-cpSync(join(here, 'assets', 'screenshot-account-picker-706.png'), join(chatgpt, 'assets', 'screenshot-account-picker.png'))
+// Screenshots are uploaded in OpenAI's form; the manifest must not list them.
 write(join(chatgpt, 'README.md'), readme('ChatGPT', (c) => c.title))
 write(join(chatgpt, 'LICENSE'), LICENSE)
 write(join(chatgpt, 'chatgpt-app-submission.json'), {

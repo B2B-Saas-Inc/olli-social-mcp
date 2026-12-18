@@ -41,9 +41,6 @@
     ],
     "brandColor": "#244160",
     "composerIcon": "./assets/icon-64.png",
-    "logo": "./assets/logo.png",
-    "screenshots": [
-      "./assets/screenshot-account-picker.png"
-    ]
+    "logo": "./assets/logo.png"
   }
 }
