@@ -8,7 +8,7 @@
     "mcp_server_url": "https://mcp.ollisocial.com/mcp",
     "authentication": "oauth",
     "website_url": "https://ollisocial.com",
-    "support_url": "mailto:support@ollisocial.com",
+    "support_url": "https://ollisocial.com/docs",
     "privacy_policy_url": "https://ollisocial.com/privacy",
     "terms_of_service_url": "https://ollisocial.com/terms",
     "release_notes": "First release. Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant."
