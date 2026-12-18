@@ -110,6 +110,14 @@ ${LISTING.oneLiner}
 
 ${LISTING.description}
 ${install}
+## What it can do in your name
+
+The plugin's server acts as you, with your role in each workspace, and can do no more than you can in Olli. Its tools can:
+
+${LISTING.actions.map(([verb, what]) => `- **${verb}.** ${what}`).join('\n')}
+
+Tools that publish, send, delete or change access are marked as such, so your assistant asks you before it runs them. ${LISTING.never}
+
 ## Commands
 
 | Command | What it does |

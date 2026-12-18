@@ -2,7 +2,7 @@
   "app_info": {
     "name": "Olli Social",
     "short_description": "Plan and publish social posts",
-    "long_description": "Olli Social is where a marketing team plans and publishes its social posts. This connects your assistant to your Olli workspace, so you can do that work in conversation.\n\nWhat you can do:\n- Write a post in your brand voice, choose the accounts it goes to, and publish it, schedule it or save it as a draft.\n- Schedule a batch of posts across the calendar, using your workspace's posting windows and open slots.\n- Score a draft before it goes out, and report how posts and campaigns performed.\n- Turn a launch brief from another tool, such as a Linear project or a Notion page, into a campaign with posts.\n- Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.\n- Plan a whole quarter of launches and social releases.\n\nThe assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under \"Connect with an agent\".\n\nYou need an Olli Social account on a Team or Custom plan.",
+    "long_description": "Olli Social is where a marketing team plans and publishes its social posts. This connects your assistant to your Olli workspace, so you can do that work in conversation.\n\nWhat you can do:\n- Write a post in your brand voice, choose the accounts it goes to, and publish it, schedule it or save it as a draft.\n- Schedule a batch of posts across the calendar, using your workspace's posting windows and open slots.\n- Score a draft before it goes out, and report how posts and campaigns performed.\n- Turn a launch brief from another tool, such as a Linear project or a Notion page, into a campaign with posts.\n- Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.\n- Plan a whole quarter of launches and social releases.\n\nThe assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under \"Connect with an agent\". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.\n\nYou need an Olli Social account on a Team or Custom plan.",
     "developer_name": "Olli Social",
     "category": "Marketing",
     "mcp_server_url": "https://mcp.ollisocial.com/mcp",
@@ -278,16 +278,6 @@
       "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
     },
     {
-      "name": "create_pixel_config",
-      "title": "Create pixel config",
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
-    },
-    {
       "name": "create_posting_window",
       "title": "Create posting window",
       "annotations": {
@@ -340,16 +330,6 @@
     {
       "name": "create_team",
       "title": "Create team",
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
-    },
-    {
-      "name": "create_tracked_profile",
-      "title": "Create tracked profile",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
@@ -518,16 +498,6 @@
       "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
-      "name": "delete_pixel_config",
-      "title": "Delete pixel config",
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "openWorldHint": false
-      },
-      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
-    },
-    {
       "name": "delete_posting_window",
       "title": "Delete posting window",
       "annotations": {
@@ -580,16 +550,6 @@
     {
       "name": "delete_team",
       "title": "Delete team",
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "openWorldHint": false
-      },
-      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
-    },
-    {
-      "name": "delete_tracked_profile",
-      "title": "Delete tracked profile",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
@@ -868,16 +828,6 @@
       "justification": "Only reads data from the signed-in user's Olli workspace."
     },
     {
-      "name": "get_leaderboard",
-      "title": "Get leaderboard",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
       "name": "get_linkedin_analytics",
       "title": "Get LinkedIn analytics",
       "annotations": {
@@ -948,16 +898,6 @@
       "justification": "Only reads data from the signed-in user's Olli workspace."
     },
     {
-      "name": "get_pixel_snippet",
-      "title": "Get pixel snippet",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
       "name": "get_plan_features",
       "title": "Get plan features",
       "annotations": {
@@ -1020,36 +960,6 @@
     {
       "name": "get_team",
       "title": "Get team",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
-      "name": "get_tracked_profile",
-      "title": "Get tracked profile",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
-      "name": "get_visitor_session",
-      "title": "Get visitor session",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
-      "name": "get_visitor_stats",
-      "title": "Get visitor stats",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -1308,16 +1218,6 @@
       "justification": "Only reads data from the signed-in user's Olli workspace."
     },
     {
-      "name": "list_pixel_configs",
-      "title": "List pixel configs",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
       "name": "list_point_redemptions",
       "title": "List point redemptions",
       "annotations": {
@@ -1470,26 +1370,6 @@
     {
       "name": "list_ticket_messages",
       "title": "List ticket messages",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
-      "name": "list_tracked_profiles",
-      "title": "List tracked profiles",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justification": "Only reads data from the signed-in user's Olli workspace."
-    },
-    {
-      "name": "list_visitor_sessions",
-      "title": "List visitor sessions",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
