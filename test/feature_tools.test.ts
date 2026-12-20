@@ -15,8 +15,10 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { OlliClient } from '../src/client.js'
+import { registerAgentTools } from '../src/tools/agents.js'
 import { registerAssetTools } from '../src/tools/assets.js'
 import { registerDraftTools } from '../src/tools/drafts.js'
+import { registerIntegrationTools } from '../src/tools/integrations.js'
 import { registerShortLinkTools } from '../src/tools/short_links.js'
 import { registerSocialPostingTools } from '../src/tools/social_posting.js'
 import { registerStudioTools } from '../src/tools/studio.js'
@@ -47,8 +49,8 @@ async function connect(t: TestContext, respond: () => Response = () => Response.
 
   const server = new McpServer({ name: 'olli-feature-check', version: '0' })
   const olli = new OlliClient()
-  for (const register of [registerAssetTools, registerDraftTools, registerShortLinkTools, registerSocialPostingTools,
-    registerStudioTools]) register(server, olli)
+  for (const register of [registerAgentTools, registerAssetTools, registerDraftTools, registerIntegrationTools,
+    registerShortLinkTools, registerSocialPostingTools, registerStudioTools]) register(server, olli)
   const mcp = new Client({ name: 'olli-feature-check', version: '0' })
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(serverSide), mcp.connect(clientSide)])
@@ -229,4 +231,99 @@ test('a plan refusal reaches the assistant with the upgrade message', async (t) 
 
   assert.ok(result.isError)
   assert.match(resultText(result), /Posting to X requires a Team plan\..*\/billing/)
+})
+
+test('the Studio template tools send what the templates endpoints read', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('list_studio_templates', { workspace_id: 'acme', origin: 'agent', page: 2 })
+  await call('generate_studio_template', { workspace_id: 'acme', prompt: 'A bold launch card', size: '9:16' })
+  await call('create_blank_studio_template', { workspace_id: 'acme', name: 'Blank' })
+  await call('import_studio_template_from_figma', {
+    workspace_id: 'acme', url: 'https://www.figma.com/design/abc/File?node-id=1-2', name: 'From Figma',
+  })
+
+  assert.deepEqual(requests.map(({ method, pathname, search, body }) => [method, pathname, search, body]), [
+    ['GET', '/v1/workspaces/acme/studio/templates', '?origin=agent&page=2', undefined],
+    ['POST', '/v1/workspaces/acme/studio/templates/generate', '', { prompt: 'A bold launch card', size: '9:16' }],
+    ['POST', '/v1/workspaces/acme/studio/templates/blank', '', { name: 'Blank' }],
+    ['POST', '/v1/workspaces/acme/studio/templates/figma', '', {
+      url: 'https://www.figma.com/design/abc/File?node-id=1-2', name: 'From Figma',
+    }],
+  ])
+})
+
+test('generate_studio_template refuses a prompt over 1000 characters, without sending a request', async (t) => {
+  const { call, requests } = await connect(t)
+  const result = await call('generate_studio_template', { workspace_id: 'acme', prompt: 'x'.repeat(1001) })
+
+  assert.ok(result.isError)
+  assert.equal(requests.length, 0)
+})
+
+test('create_studio_image draws on the server with the values, caption and compose', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('create_studio_image', {
+    workspace_id: 'acme', id: 't1', values: { headline: 'Big news', photo: { asset_id: 'a1' } }, caption: 'Out now', compose: true,
+  })
+
+  assert.equal(requests[0].method, 'POST')
+  assert.equal(requests[0].pathname, '/v1/workspaces/acme/studio/templates/t1/renders/draw')
+  assert.deepEqual(requests[0].body, {
+    values: { headline: 'Big news', photo: { asset_id: 'a1' } }, caption: 'Out now', compose: true,
+  })
+})
+
+test('the Figma tools check, link and disconnect the connection', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('get_figma_connection', { workspace_id: 'acme' })
+  await call('get_figma_connect_link', { workspace_id: 'acme' })
+  await call('disconnect_figma', { workspace_id: 'acme' })
+
+  assert.deepEqual(requests.map(({ method, pathname }) => [method, pathname]), [
+    ['GET', '/v1/workspaces/acme/integrations/figma/status'],
+    ['GET', '/v1/workspaces/acme/integrations/figma/authorize'],
+    ['DELETE', '/v1/workspaces/acme/integrations/figma/disconnect'],
+  ])
+})
+
+test('start_agent_run nests the brief and builds image only when one is asked for', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('start_agent_run', {
+    workspace_id: 'acme', goal: 'Announce the webinar', platforms: ['linkedin', 'bluesky'],
+    source_urls: ['https://example.com/a'], source_texts: ['Notes'], author_ids: ['u1'], campaign_id: 'c1',
+    angle: 'how_to', image: 'template', image_template_id: 't1',
+  })
+  await call('start_agent_run', { workspace_id: 'acme', goal: 'g', platforms: ['twitter'], image: 'none', image_template_id: 't1' })
+  await call('start_agent_run', { workspace_id: 'acme', goal: 'g', platforms: ['twitter'], image: 'freeform', image_template_id: 't1' })
+
+  assert.equal(requests[0].pathname, '/v1/workspaces/acme/agent_runs')
+  assert.deepEqual(requests[0].body, {
+    brief: {
+      goal: 'Announce the webinar', platforms: ['linkedin', 'bluesky'],
+      sources: [{ url: 'https://example.com/a' }, { text: 'Notes' }],
+      author_ids: ['u1'], campaign_id: 'c1', angle: 'how_to', image: { mode: 'template', template_id: 't1' },
+    },
+  })
+  assert.deepEqual(requests[1].body, { brief: { goal: 'g', platforms: ['twitter'] } })
+  assert.deepEqual(requests[2].body, { brief: { goal: 'g', platforms: ['twitter'], image: { mode: 'freeform' } } })
+})
+
+test('start_agent_run asks for a template id when image is template', async (t) => {
+  const { call, requests } = await connect(t)
+  const result = await call('start_agent_run', { workspace_id: 'acme', goal: 'g', platforms: ['twitter'], image: 'template' })
+
+  assert.ok(result.isError)
+  assert.match(resultText(result), /image_template_id/)
+  assert.equal(requests.length, 0)
+})
+
+test('get_agent_run and list_agent_runs read the agent_runs endpoints', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('get_agent_run', { workspace_id: 'acme', id: 'r1' })
+  await call('list_agent_runs', { workspace_id: 'acme', page: 2, per_page: 10 })
+
+  assert.deepEqual(requests.map(({ method, pathname, search }) => [method, pathname, search]), [
+    ['GET', '/v1/workspaces/acme/agent_runs/r1', ''],
+    ['GET', '/v1/workspaces/acme/agent_runs', '?page=2&per_page=10'],
+  ])
 })

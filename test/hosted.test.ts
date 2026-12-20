@@ -126,6 +126,9 @@ test('a signed-in client calls tools with its own token and gets no local-file t
   for (const name of LOCAL_FILE_TOOLS) assert.ok(!names.has(name), `${name} is offered by the hosted server`)
   for (const name of SELF_HOSTED_ONLY_TOOLS) assert.ok(!names.has(name), `${name} is offered by the hosted server`)
   assert.ok(names.has('create_social_post'))
+  for (const name of ['create_studio_image', 'generate_studio_template', 'start_agent_run']) {
+    assert.ok(names.has(name), `${name} is missing from the hosted server`)
+  }
 
   calls.length = 0
   await client.callTool({ name: 'list_campaigns', arguments: { workspace_id: 'acme' } })
@@ -158,6 +161,13 @@ test('every tool has a title and explicit hints, and the risky ones ask first', 
     )
   }
   assert.equal(hints('create_draft').destructiveHint, false)
+  for (const name of ['get_figma_connection', 'get_figma_connect_link', 'get_agent_run', 'list_agent_runs']) {
+    assert.deepEqual([hints(name).readOnlyHint, hints(name).destructiveHint], [true, false], name)
+  }
+  assert.equal(hints('disconnect_figma').destructiveHint, true)
+  for (const name of ['generate_studio_template', 'create_blank_studio_template', 'import_studio_template_from_figma', 'create_studio_image', 'start_agent_run']) {
+    assert.deepEqual([hints(name).readOnlyHint, hints(name).destructiveHint], [false, false], name)
+  }
   for (const name of ['update_workspace', 'update_membership', 'update_profile', 'update_studio_template', 'rotate_automation_secret']) {
     assert.equal(hints(name).destructiveHint, true, name)
   }

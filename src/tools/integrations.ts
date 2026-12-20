@@ -82,6 +82,46 @@ export function registerIntegrationTools(server: McpServer, client: OlliClient) 
     },
   )
 
+  // -- Figma (per person, used by import_studio_template_from_figma) --
+
+  server.registerTool(
+    'get_figma_connection',
+    {
+      description:
+        'Check whether Figma is set up and whether this person has connected their Figma account, which import_studio_template_from_figma needs. Returns configured, connected and the Figma handle.',
+      inputSchema: z.object({ workspace_id: z.string().describe('Workspace slug or UUID') }).strict(),
+    },
+    async ({ workspace_id }) => {
+      const data = await client.get(`/workspaces/${workspace_id}/integrations/figma/status`)
+      return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
+    },
+  )
+
+  server.registerTool(
+    'get_figma_connect_link',
+    {
+      description:
+        'Get a link the person opens in a browser to connect their Figma account. Give them the link; the connection is made when they approve it there.',
+      inputSchema: z.object({ workspace_id: z.string().describe('Workspace slug or UUID') }).strict(),
+    },
+    async ({ workspace_id }) => {
+      const data = await client.get(`/workspaces/${workspace_id}/integrations/figma/authorize`)
+      return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] }
+    },
+  )
+
+  server.registerTool(
+    'disconnect_figma',
+    {
+      description: "Disconnect this person's Figma account. Studio templates already imported stay as they are.",
+      inputSchema: z.object({ workspace_id: z.string().describe('Workspace slug or UUID') }).strict(),
+    },
+    async ({ workspace_id }) => {
+      await client.delete(`/workspaces/${workspace_id}/integrations/figma/disconnect`)
+      return { content: [{ type: 'text', text: 'Figma disconnected.' }] }
+    },
+  )
+
   // -- LinkedIn Messaging --
 
   server.tool(
