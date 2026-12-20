@@ -77,7 +77,7 @@ export function registerStudioTools(server: McpServer, client: OlliClient) {
   server.registerTool(
     'generate_studio_template',
     {
-      description: `Design a new Studio template from a description. Olli designs it in the background, about a minute, and it uses one AI request against the plan's monthly allowance. The template starts with status extracting and origin prompt; call get_studio_template until it is ready or failed. ${PLAN}`,
+      description: `Design a new Studio template from a description. When the prompt says it is for posts made from articles or an RSS feed, its layers come bound to the feed ({{title}}, {{image}} and the rest). Olli designs it in the background, about a minute, and it uses one AI request against the plan's monthly allowance. The template starts with status extracting and origin prompt; call get_studio_template until it is ready or failed. ${PLAN}`,
       inputSchema: z
         .object({
           workspace_id: z.string().describe('Workspace slug or UUID'),
@@ -108,7 +108,7 @@ export function registerStudioTools(server: McpServer, client: OlliClient) {
   server.registerTool(
     'import_studio_template_from_figma',
     {
-      description: `Make a Studio template from one Figma frame. The person must have connected Figma first (get_figma_connection, get_figma_connect_link). Text, shapes and pictures become editable layers; anything else comes in as a flat picture. It uses no AI request. The template starts with status extracting and origin figma; call get_studio_template until it is ready or failed. ${PLAN}`,
+      description: `Make a Studio template from one Figma frame. The person must have connected Figma first (get_figma_connection, get_figma_connect_link). Text, shapes and pictures become editable layers; anything else comes in as a flat picture. A feed token written in the frame ({{title}} in a text layer's words or name, {{image}} in a picture layer's name) binds that layer to the RSS feed. It uses no AI request. The template starts with status extracting and origin figma; call get_studio_template until it is ready or failed. ${PLAN}`,
       inputSchema: z
         .object({
           workspace_id: z.string().describe('Workspace slug or UUID'),
@@ -227,7 +227,7 @@ export function registerStudioTools(server: McpServer, client: OlliClient) {
   server.registerTool(
     'create_studio_image',
     {
-      description: `Draw an image from a ready Studio template on the server and save it to the Library. It uses the template's own size and the standard shapes. Fields left out of values keep the template's sample content. No local file is needed, so this works on the hosted server too. With compose true and a caption, it also opens a draft with the image attached; the result's meta.draft_id names it, and the render's attributes.asset_id and attributes.image_url point to the image. ${PLAN}`,
+      description: `Draw an image from a ready Studio template on the server and save it to the Library. It uses the template's own size and the standard shapes. Fields left out of values keep the template's sample content. With feed_item_id, the layers bound to the RSS feed ({{title}}, {{image}} and the rest) take that item's words and picture first, and values go on top; get item ids from list_rss_feed_items, or pass "latest". No local file is needed, so this works on the hosted server too. With compose true it also opens a draft with the image attached: give a caption, or with a feed item the template's caption for it is used and the draft links to the item. The result's meta.draft_id names the draft, and the render's attributes.asset_id and attributes.image_url point to the image. ${PLAN}`,
       inputSchema: z
         .object({
           workspace_id: z.string().describe('Workspace slug or UUID'),
@@ -236,8 +236,13 @@ export function registerStudioTools(server: McpServer, client: OlliClient) {
             .record(z.string(), z.unknown())
             .optional()
             .describe('Field values, keyed by field key: text, or {asset_id} for an image field'),
+          feed_item_id: z
+            .string()
+            .optional()
+            .describe('RSS item UUID to fill the feed-bound layers from, or "latest" for the newest item'),
+          feed_id: z.string().optional().describe('With feed_item_id "latest": the RSS feed UUID to take the newest item of'),
           caption: z.string().optional().describe('Post text to go with the image'),
-          compose: z.boolean().optional().describe('Also create a draft with the image (needs caption)'),
+          compose: z.boolean().optional().describe('Also create a draft with the image (needs caption or feed_item_id)'),
         })
         .strict(),
     },

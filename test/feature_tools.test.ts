@@ -273,6 +273,14 @@ test('create_studio_image draws on the server with the values, caption and compo
   })
 })
 
+test('create_studio_image passes the RSS item to fill from', async (t) => {
+  const { call, requests } = await connect(t)
+  await call('create_studio_image', { workspace_id: 'acme', id: 't1', feed_item_id: 'latest', feed_id: 'f1', compose: true })
+
+  assert.equal(requests[0].pathname, '/v1/workspaces/acme/studio/templates/t1/renders/draw')
+  assert.deepEqual(requests[0].body, { feed_item_id: 'latest', feed_id: 'f1', compose: true })
+})
+
 test('the Figma tools check, link and disconnect the connection', async (t) => {
   const { call, requests } = await connect(t)
   await call('get_figma_connection', { workspace_id: 'acme' })
