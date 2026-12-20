@@ -168,6 +168,16 @@
       "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
     },
     {
+      "name": "create_blank_studio_template",
+      "title": "Create blank studio template",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
       "name": "create_calendar_event",
       "title": "Create calendar event",
       "annotations": {
@@ -316,6 +326,16 @@
         "openWorldHint": true
       },
       "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "create_studio_image",
+      "title": "Create studio image",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "create_support_ticket",
@@ -578,6 +598,16 @@
       "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
     },
     {
+      "name": "disconnect_figma",
+      "title": "Disconnect figma",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
       "name": "disconnect_integration",
       "title": "Disconnect integration",
       "annotations": {
@@ -656,6 +686,26 @@
         "openWorldHint": false
       },
       "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "generate_studio_template",
+      "title": "Generate studio template",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "get_agent_run",
+      "title": "Get agent run",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
     },
     {
       "name": "get_ai_usage",
@@ -810,6 +860,26 @@
     {
       "name": "get_feed_settings",
       "title": "Get feed settings",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_figma_connect_link",
+      "title": "Get figma connect link",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_figma_connection",
+      "title": "Get figma connection",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -978,6 +1048,16 @@
       "justification": "Only reads data from the signed-in user's Olli workspace."
     },
     {
+      "name": "import_studio_template_from_figma",
+      "title": "Import studio template from figma",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
       "name": "improve_content",
       "title": "Improve content",
       "annotations": {
@@ -996,6 +1076,16 @@
         "openWorldHint": true
       },
       "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "list_agent_runs",
+      "title": "List agent runs",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
     },
     {
       "name": "list_amplification_posts",
@@ -1610,6 +1700,16 @@
     {
       "name": "split_asset_size",
       "title": "Split asset size",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "start_agent_run",
+      "title": "Start agent run",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,

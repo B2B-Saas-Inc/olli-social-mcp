@@ -33,6 +33,7 @@ import { registerFeedTools } from './tools/feed.js'
 import { registerPostingWindowTools } from './tools/posting_windows.js'
 import { registerAutomationTools } from './tools/automations.js'
 import { registerGoalTools } from './tools/goals.js'
+import { registerAgentTools } from './tools/agents.js'
 
 import { registerPeopleTools } from './tools/people.js'
 import { registerAccountPickerTools } from './tools/account_picker.js'
@@ -118,6 +119,7 @@ export function buildServer(client: OlliClient, { hosted = false }: BuildOptions
   registerPostingWindowTools(server, client)
   registerAutomationTools(server, client)
   registerGoalTools(server, client)
+  registerAgentTools(server, client)
   registerPeopleTools(server, client)
   registerAccountPickerTools(server, client)
 
