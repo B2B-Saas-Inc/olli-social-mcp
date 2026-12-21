@@ -6,6 +6,7 @@
  */
 
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -26,23 +27,35 @@ import { registerStudioTools } from '../src/tools/studio.js'
 const PNG = fileURLToPath(new URL('./fixtures/logo.png', import.meta.url))
 
 interface Sent {
+  host?: string
+  headers?: Record<string, string>
   method: string
   pathname: string
   search: string
   body: unknown
 }
 
-async function connect(t: TestContext, respond: () => Response = () => Response.json({})) {
+async function connect(
+  t: TestContext,
+  respond: (request: Sent) => Response = () => Response.json({}),
+  { hosted = false }: { hosted?: boolean } = {},
+) {
   const requests: Sent[] = []
   t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit) => {
     const parsed = new URL(url)
-    requests.push({
+    const sent: Sent = {
       method: init.method ?? 'GET',
       pathname: parsed.pathname,
       search: parsed.search,
       body: typeof init.body === 'string' ? JSON.parse(init.body) : init.body,
+    }
+    // Not enumerable, so the tests that compare whole requests need not list them.
+    Object.defineProperties(sent, {
+      host: { value: parsed.host },
+      headers: { value: init.headers as Record<string, string> },
     })
-    return respond()
+    requests.push(sent)
+    return respond(sent)
   })
   process.env.OLLI_API_KEY = 'test-key'
   process.env.OLLI_BASE_URL = 'http://olli.invalid/v1'
@@ -50,7 +63,7 @@ async function connect(t: TestContext, respond: () => Response = () => Response.
   const server = new McpServer({ name: 'olli-feature-check', version: '0' })
   const olli = new OlliClient()
   for (const register of [registerAgentTools, registerAssetTools, registerDraftTools, registerIntegrationTools,
-    registerShortLinkTools, registerSocialPostingTools, registerStudioTools]) register(server, olli)
+    registerShortLinkTools, registerSocialPostingTools, registerStudioTools]) register(server, olli, { hosted })
   const mcp = new Client({ name: 'olli-feature-check', version: '0' })
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(serverSide), mcp.connect(clientSide)])
@@ -334,4 +347,101 @@ test('get_agent_run and list_agent_runs read the agent_runs endpoints', async (t
     ['GET', '/v1/workspaces/acme/agent_runs/r1', ''],
     ['GET', '/v1/workspaces/acme/agent_runs', '?page=2&per_page=10'],
   ])
+})
+
+// The first bytes of an MP4: a size, "ftyp" and a brand.
+const MP4 = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypmp42'), Buffer.alloc(32)])
+
+const storage = (request: Sent) => {
+  if (request.pathname.endsWith('/start_upload')) {
+    return Response.json({
+      data: {
+        signed_id: 'signed-123',
+        url: 'https://bucket.s3.example.com/key?X-Amz-Signature=abc&x=1',
+        headers: { 'Content-Type': 'video/mp4', 'Content-MD5': 'rL0Y20zC+Fzt72VPzMSk2A==' },
+        max_bytes: 500 * 1024 * 1024,
+      },
+    })
+  }
+  return Response.json({ data: { id: 'asset-1' } })
+}
+
+test('upload_asset sends a local video straight to storage, then creates the asset', async (t) => {
+  const { call, requests } = await connect(t, storage)
+  const dir = await mkdtemp(join(tmpdir(), 'olli-video-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const file = join(dir, 'm01.mp4')
+  await writeFile(file, MP4)
+
+  const result = await call('upload_asset', { workspace_id: 'acme', file_path: file, tags: ['launch'] })
+
+  assert.ok(!result.isError, JSON.stringify(result.content))
+  assert.deepEqual(requests.map((request) => [request.method, request.host, request.pathname]), [
+    ['POST', 'olli.invalid', '/v1/workspaces/acme/assets/start_upload'],
+    ['PUT', 'bucket.s3.example.com', '/key'],
+    ['POST', 'olli.invalid', '/v1/workspaces/acme/assets/finish_upload'],
+  ])
+  const start = requests[0].body as { upload: Record<string, unknown> }
+  assert.deepEqual(start.upload, {
+    filename: 'm01.mp4', content_type: 'video/mp4', byte_size: MP4.length,
+    checksum: createHash('md5').update(MP4).digest('base64'),
+  })
+  // The headers the API signed go to storage as given, with the size, and no Olli credentials.
+  assert.equal(requests[1].headers?.['Content-MD5'], 'rL0Y20zC+Fzt72VPzMSk2A==')
+  assert.equal(requests[1].headers?.['Content-Length'], String(MP4.length))
+  assert.equal(requests[1].headers?.['X-API-Key'], undefined)
+  assert.deepEqual(requests[2].body, { signed_id: 'signed-123', name: 'm01', tags: ['launch'] })
+})
+
+test('upload_asset refuses a video over 500 MB or a fake one before sending anything', async (t) => {
+  const { call, requests } = await connect(t, storage)
+  const dir = await mkdtemp(join(tmpdir(), 'olli-video-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const fake = join(dir, 'fake.mp4')
+  await writeFile(fake, 'OLLI_API_KEY=olli_sk_secret')
+
+  const result = await call('upload_asset', { workspace_id: 'acme', file_path: fake })
+
+  assert.ok(result.isError)
+  assert.deepEqual(requests, [])
+})
+
+test('hosted upload_asset hands out an upload address and curl command, then finishes with the signed ID', async (t) => {
+  const { call, requests } = await connect(t, storage, { hosted: true })
+
+  const first = await call('upload_asset', {
+    workspace_id: 'acme', file_name: "m01 's.mp4", content_type: 'video/mp4', byte_size: 1234, checksum: 'rL0Y20zC+Fzt72VPzMSk2A==',
+  })
+  const body = JSON.parse((first.content as { text: string }[])[0].text)
+  assert.equal(body.signed_id, 'signed-123')
+  assert.equal(body.upload_url, 'https://bucket.s3.example.com/key?X-Amz-Signature=abc&x=1')
+  assert.match(body.curl, /^curl -X PUT 'https:\/\/bucket\.s3\.example\.com\/key\?X-Amz-Signature=abc&x=1' /)
+  assert.match(body.curl, /-H 'Content-MD5: rL0Y20zC\+Fzt72VPzMSk2A=='/)
+  // A quote in the file name cannot break out of the shell command.
+  assert.match(body.curl, /--data-binary @'m01 '\\''s\.mp4'$/)
+  assert.deepEqual((requests[0].body as { upload: unknown }).upload, {
+    filename: "m01 's.mp4", content_type: 'video/mp4', byte_size: 1234, checksum: 'rL0Y20zC+Fzt72VPzMSk2A==',
+  })
+
+  await call('upload_asset', { workspace_id: 'acme', signed_id: 'signed-123', name: 'Launch film' })
+  assert.equal(requests[1].pathname, '/v1/workspaces/acme/assets/finish_upload')
+  assert.deepEqual(requests[1].body, { signed_id: 'signed-123', name: 'Launch film' })
+})
+
+test('hosted upload_asset takes no file path and says what step 1 needs', async (t) => {
+  const { call, requests } = await connect(t, storage, { hosted: true })
+
+  assert.ok((await call('upload_asset', { workspace_id: 'acme', file_path: '/Users/me/m01.mp4' })).isError)
+  const incomplete = await call('upload_asset', { workspace_id: 'acme', file_name: 'm01.mp4' })
+  assert.ok(incomplete.isError)
+  assert.match(JSON.stringify(incomplete.content), /needs file_name, content_type, byte_size and checksum/)
+  assert.deepEqual(requests, [])
+})
+
+test('import_asset_from_url asks the API to fetch a public video link', async (t) => {
+  const { call, requests } = await connect(t, storage)
+  await call('import_asset_from_url', { workspace_id: 'acme', url: 'https://cdn.example.com/m01.mp4', tags: ['launch'] })
+
+  assert.deepEqual([requests[0].method, requests[0].pathname], ['POST', '/v1/workspaces/acme/assets/import'])
+  assert.deepEqual(requests[0].body, { url: 'https://cdn.example.com/m01.mp4', tags: ['launch'] })
 })

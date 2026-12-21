@@ -161,6 +161,9 @@ GET /v1/workspaces/:workspace_id/analytics/posts api/v1/analytics#posts
 POST /v1/workspaces/:workspace_id/analytics/sync_x api/v1/analytics#sync_x
 GET /v1/workspaces/:workspace_id/assets api/v1/assets#index
 POST /v1/workspaces/:workspace_id/assets api/v1/assets#create
+POST /v1/workspaces/:workspace_id/assets/finish_upload api/v1/asset_video_uploads#finish
+POST /v1/workspaces/:workspace_id/assets/import api/v1/asset_video_uploads#import
+POST /v1/workspaces/:workspace_id/assets/start_upload api/v1/asset_video_uploads#start
 POST /v1/workspaces/:workspace_id/assets/:asset_id/renditions api/v1/asset_renditions#create
 DELETE /v1/workspaces/:workspace_id/assets/:asset_id/renditions/:id api/v1/asset_renditions#destroy
 PATCH /v1/workspaces/:workspace_id/assets/:asset_id/renditions/:id api/v1/asset_renditions#update

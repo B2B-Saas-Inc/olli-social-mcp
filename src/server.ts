@@ -46,7 +46,7 @@ export const SERVER_VERSION = '0.6.0'
  * user's own computer when they run the server themselves; on the hosted
  * server it would be Olli's, so these tools are left out there.
  */
-export const LOCAL_FILE_TOOLS = ['upload_workspace_logo', 'upload_asset', 'create_studio_template', 'save_studio_render']
+export const LOCAL_FILE_TOOLS = ['upload_workspace_logo', 'create_studio_template', 'save_studio_render']
 
 /**
  * Tools left off the hosted server because assistant directories do not list them:
@@ -92,7 +92,7 @@ export function buildServer(client: OlliClient, { hosted = false }: BuildOptions
   registerCampaignTools(server, client)
   registerDraftTools(server, client)
   registerCalendarTools(server, client)
-  registerAssetTools(server, client)
+  registerAssetTools(server, client, { hosted })
   registerIcpTools(server, client)
   registerIndustryTools(server, client)
   registerProductTools(server, client)
