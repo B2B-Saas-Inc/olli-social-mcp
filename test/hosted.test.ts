@@ -126,6 +126,8 @@ test('a signed-in client calls tools with its own token and gets no local-file t
   for (const name of LOCAL_FILE_TOOLS) assert.ok(!names.has(name), `${name} is offered by the hosted server`)
   for (const name of SELF_HOSTED_ONLY_TOOLS) assert.ok(!names.has(name), `${name} is offered by the hosted server`)
   assert.ok(names.has('create_social_post'))
+  // Videos reach the Library from the hosted server through an upload address or a public link.
+  for (const name of ['upload_asset', 'import_asset_from_url']) assert.ok(names.has(name), `${name} is missing from the hosted server`)
   for (const name of ['create_studio_image', 'generate_studio_template', 'start_agent_run']) {
     assert.ok(names.has(name), `${name} is missing from the hosted server`)
   }
