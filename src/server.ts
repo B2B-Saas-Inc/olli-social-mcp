@@ -32,6 +32,7 @@ import { registerStudioTools } from './tools/studio.js'
 import { registerFeedTools } from './tools/feed.js'
 import { registerPostingWindowTools } from './tools/posting_windows.js'
 import { registerAutomationTools } from './tools/automations.js'
+import { registerCommentCampaignTools } from './tools/comment_campaigns.js'
 import { registerGoalTools } from './tools/goals.js'
 import { registerAgentTools } from './tools/agents.js'
 
@@ -84,7 +85,7 @@ export function buildServer(client: OlliClient, { hosted = false }: BuildOptions
       // object members in a call's arguments and rejects it before zod runs.
       maxToolInputElements: 10_000,
       instructions:
-        'Olli Social plans, writes, schedules and publishes social posts for a team. Workspace tools take a workspace_id (slug or UUID) from list_workspaces. Before publishing or scheduling, show the user the text, the accounts and the time and get their yes; use choose_social_accounts when they have not said where a post goes. Never invite people or publish on your own initiative.',
+        'Olli Social plans, writes, schedules and publishes social posts for a team. Workspace tools take a workspace_id (slug or UUID) from list_workspaces. Before publishing or scheduling, show the user the text, the accounts and the time and get their yes; use choose_social_accounts when they have not said where a post goes. Never invite people, publish or turn on a Comment to DM campaign on your own initiative.',
     },
   )
 
@@ -118,6 +119,7 @@ export function buildServer(client: OlliClient, { hosted = false }: BuildOptions
   registerFeedTools(server, client)
   registerPostingWindowTools(server, client)
   registerAutomationTools(server, client)
+  registerCommentCampaignTools(server, client)
   registerGoalTools(server, client)
   registerAgentTools(server, client)
   registerPeopleTools(server, client)

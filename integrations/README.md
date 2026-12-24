@@ -4,7 +4,7 @@ This folder holds what you submit to each assistant's gallery, and the script th
 
 | Path | What it is |
 | --- | --- |
-| `claude/olli-social/` | The Claude plugin: manifest, connection to the hosted server, eight commands as skills, icon |
+| `claude/olli-social/` | The Claude plugin: manifest, connection to the hosted server, nine commands as skills, icon |
 | `chatgpt/olli-social/` | The ChatGPT plugin: the same, in ChatGPT's layout, plus `chatgpt-app-submission.json` |
 | `dist/olli-social-claude-plugin.zip`, `dist/olli-social-chatgpt-plugin.zip` | The two folders, zipped |
 | `LISTING.md` | The text the submission forms ask for: names, descriptions, URLs, test cases |
