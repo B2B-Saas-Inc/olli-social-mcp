@@ -25,8 +25,9 @@ What you can do:
 - Turn a launch brief from another tool, such as a Linear project or a Notion page, into a campaign with posts.
 - Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.
 - Plan a whole quarter of launches and social releases.
+- Set up Comment to DM campaigns, which send your link privately to people who comment a keyword.
 
-The assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under "Connect with an agent". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.`,
+The assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules, invites anyone or turns on private messages. You sign in to Olli when you connect, and you can disconnect at any time in Olli under "Connect with an agent". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.`,
 
   // Kept apart from the description: ChatGPT's listing may not mention plans or pricing.
   requirements: 'You need an Olli Social account on a Team or Custom plan.',
@@ -34,9 +35,9 @@ The assistant acts as you, with your role in each workspace. It shows you the te
   // Directories ask for a plain account of everything the server can do in the user's name.
   actions: [
     ['Publish and schedule', 'Publish a post to your connected LinkedIn, X, Facebook, Instagram, Threads, Bluesky and YouTube accounts, schedule one for later, and approve a held draft so it goes out.'],
-    ['Send', 'Send workspace invitations by email, reply in your LinkedIn conversations, and open or reply to a support ticket with Olli.'],
-    ['Create and change', 'Create and edit drafts, campaigns, calendar entries, teams, automations, assets, brand settings and workspace settings.'],
-    ['Delete', 'Delete drafts, campaigns, calendar entries, teams, assets, automations, feeds, templates and similar records in your workspace.'],
+    ['Send', 'Send workspace invitations by email, reply in your LinkedIn conversations, and open or reply to a support ticket with Olli. Turn on a Comment to DM campaign, which sends private messages to people who comment on your posts.'],
+    ['Create and change', 'Create and edit drafts, campaigns, calendar entries, teams, automations, Comment to DM campaigns, assets, brand settings and workspace settings.'],
+    ['Delete', 'Delete drafts, campaigns, calendar entries, teams, assets, automations, Comment to DM campaigns, feeds, templates and similar records in your workspace.'],
     ['Change access', "Invite and remove members, change a member's role, create and delete API keys, disconnect a social account, and replace an automation's signing secret."],
     ['Read', 'Read your workspace: posts and their numbers, campaigns, the calendar, teams and members, settings, and your plan and invoices.'],
   ],

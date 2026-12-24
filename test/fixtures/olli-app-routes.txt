@@ -241,6 +241,16 @@ PUT /v1/workspaces/:workspace_id/campaigns/:id api/v1/campaigns#update
 GET /v1/workspaces/:workspace_id/checklist api/v1/checklist#index
 PATCH /v1/workspaces/:workspace_id/checklist/:id api/v1/checklist#update
 PUT /v1/workspaces/:workspace_id/checklist/:id api/v1/checklist#update
+GET /v1/workspaces/:workspace_id/comment_campaigns api/v1/comment_campaigns#index
+POST /v1/workspaces/:workspace_id/comment_campaigns api/v1/comment_campaigns#create
+DELETE /v1/workspaces/:workspace_id/comment_campaigns/:id api/v1/comment_campaigns#destroy
+GET /v1/workspaces/:workspace_id/comment_campaigns/:id api/v1/comment_campaigns#show
+PATCH /v1/workspaces/:workspace_id/comment_campaigns/:id api/v1/comment_campaigns#update
+PUT /v1/workspaces/:workspace_id/comment_campaigns/:id api/v1/comment_campaigns#update
+GET /v1/workspaces/:workspace_id/comment_campaigns/:id/contacts api/v1/comment_campaigns#contacts
+POST /v1/workspaces/:workspace_id/comment_campaigns/:id/disable api/v1/comment_campaigns#disable
+POST /v1/workspaces/:workspace_id/comment_campaigns/:id/enable api/v1/comment_campaigns#enable
+GET /v1/workspaces/:workspace_id/comment_campaigns/posts api/v1/comment_campaigns#posts
 GET /v1/workspaces/:workspace_id/compose_prompts api/v1/compose_prompts#index
 POST /v1/workspaces/:workspace_id/compose_prompts api/v1/compose_prompts#create
 DELETE /v1/workspaces/:workspace_id/compose_prompts/:id api/v1/compose_prompts#destroy

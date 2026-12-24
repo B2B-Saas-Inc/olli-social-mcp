@@ -2,7 +2,7 @@
   "app_info": {
     "name": "Olli Social",
     "short_description": "Plan and publish social posts",
-    "long_description": "Olli Social is where a marketing team plans and publishes its social posts. This connects your assistant to your Olli workspace, so you can do that work in conversation.\n\nWhat you can do:\n- Write a post in your brand voice, choose the accounts it goes to, and publish it, schedule it or save it as a draft.\n- Schedule a batch of posts across the calendar, using your workspace's posting windows and open slots.\n- Score a draft before it goes out, and report how posts and campaigns performed.\n- Turn a launch brief from another tool, such as a Linear project or a Notion page, into a campaign with posts.\n- Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.\n- Plan a whole quarter of launches and social releases.\n\nThe assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules or invites anyone. You sign in to Olli when you connect, and you can disconnect at any time in Olli under \"Connect with an agent\". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.",
+    "long_description": "Olli Social is where a marketing team plans and publishes its social posts. This connects your assistant to your Olli workspace, so you can do that work in conversation.\n\nWhat you can do:\n- Write a post in your brand voice, choose the accounts it goes to, and publish it, schedule it or save it as a draft.\n- Schedule a batch of posts across the calendar, using your workspace's posting windows and open slots.\n- Score a draft before it goes out, and report how posts and campaigns performed.\n- Turn a launch brief from another tool, such as a Linear project or a Notion page, into a campaign with posts.\n- Create teams with context about what each one does, sort your coworkers into them from Google Workspace or Slack, and invite them.\n- Plan a whole quarter of launches and social releases.\n- Set up Comment to DM campaigns, which send your link privately to people who comment a keyword.\n\nThe assistant acts as you, with your role in each workspace. It shows you the text, the accounts and the time, and asks before it publishes, schedules, invites anyone or turns on private messages. You sign in to Olli when you connect, and you can disconnect at any time in Olli under \"Connect with an agent\". Besides publishing and inviting, it can delete records in your workspace and change who has access to it; the README lists everything.",
     "developer_name": "Olli Social",
     "category": "Business & Operations",
     "mcp_server_url": "https://mcp.ollisocial.com/mcp",
@@ -190,6 +190,16 @@
     {
       "name": "create_campaign",
       "title": "Create campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "create_comment_campaign",
+      "title": "Create comment campaign",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
@@ -438,6 +448,16 @@
       "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
+      "name": "delete_comment_campaign",
+      "title": "Delete comment campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": false
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
       "name": "delete_compose_prompt",
       "title": "Delete compose prompt",
       "annotations": {
@@ -598,6 +618,16 @@
       "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
     },
     {
+      "name": "disable_comment_campaign",
+      "title": "Disable comment campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
       "name": "disconnect_figma",
       "title": "Disconnect figma",
       "annotations": {
@@ -646,6 +676,16 @@
         "openWorldHint": true
       },
       "justification": "Creates or edits a record that the user can change back. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
+      "name": "enable_comment_campaign",
+      "title": "Enable comment campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
     },
     {
       "name": "fetch_link_image",
@@ -800,6 +840,16 @@
     {
       "name": "get_checklist",
       "title": "Get checklist",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "get_comment_campaign",
+      "title": "Get comment campaign",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -1048,6 +1098,16 @@
       "justification": "Only reads data from the signed-in user's Olli workspace."
     },
     {
+      "name": "import_asset_from_url",
+      "title": "Import asset from URL",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
+    },
+    {
       "name": "import_studio_template_from_figma",
       "title": "Import studio template from figma",
       "annotations": {
@@ -1160,6 +1220,36 @@
     {
       "name": "list_campaigns",
       "title": "List campaigns",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_comment_campaign_contacts",
+      "title": "List comment campaign contacts",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_comment_campaign_posts",
+      "title": "List comment campaign posts",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "justification": "Only reads data from the signed-in user's Olli workspace."
+    },
+    {
+      "name": "list_comment_campaigns",
+      "title": "List comment campaigns",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -1818,6 +1908,16 @@
       "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
     },
     {
+      "name": "update_comment_campaign",
+      "title": "Update comment campaign",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "justification": "Publishes, sends, or removes something that cannot be quietly undone. It reaches outside Olli (a social network, an email invitation or a web address), so the assistant confirms first."
+    },
+    {
       "name": "update_draft",
       "title": "Update draft",
       "annotations": {
@@ -1976,6 +2076,16 @@
         "openWorldHint": false
       },
       "justification": "Publishes, sends, or removes something that cannot be quietly undone. It changes data inside the user's Olli workspace only."
+    },
+    {
+      "name": "upload_asset",
+      "title": "Upload asset",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "justification": "Creates or edits a record that the user can change back. It changes data inside the user's Olli workspace only."
     },
     {
       "name": "verify_domain",

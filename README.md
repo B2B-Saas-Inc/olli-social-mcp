@@ -64,7 +64,7 @@ The hosted server differs from the local one in two ways. It leaves out the thre
 
 ## Commands
 
-The server offers eight prompts, which assistants show as commands. The plugins ship the same eight as skills.
+The server offers nine prompts, which assistants show as commands. The plugins ship the same nine as skills.
 
 | Command | What it does |
 |---|---|
@@ -72,6 +72,7 @@ The server offers eight prompts, which assistants show as commands. The plugins 
 | `schedule-posts` | Plan several posts across the calendar, using the workspace posting windows and open slots |
 | `analyze` | Score a draft or published post and suggest improvements |
 | `performance` | Report how posts and campaigns performed over a period |
+| `comment-to-dm` | Send a private message with a link to people who comment a keyword, and check the results |
 | `choose-platforms` | Pick which connected social accounts in a workspace to post to |
 | `campaign-from-context` | Turn a launch brief from another tool (Linear, Notion, Drive, Slack) into a campaign with posts |
 | `setup-teams` | Create teams with context, sort coworkers into them from a directory or Slack, and invite them |
@@ -138,9 +139,9 @@ While analytics are on:
 - Each tool gains a `context` argument where the agent states why it is calling. It is removed before the tool runs.
 - A `get_more_tools` tool lets the agent report a capability this server lacks. Its description of that gap is sent as the intent.
 
-## Tools (213)
+## Tools (223)
 
-The table lists the main ones. Some need a plan or a module: posting to X, own short link domains, Studio and visitor sessions need the Team or Custom plan, the Feed needs its module, and the writing agents need the ai-agents module. Otherwise the API refuses them with a message that the tools pass on.
+The table lists the main ones. Some need a plan or a module: posting to X, own short link domains, Studio and visitor sessions need the Team or Custom plan, the Feed needs its module, the writing agents need the ai-agents module, and Comment to DM needs its module. Otherwise the API refuses them with a message that the tools pass on.
 
 | Category | Tools |
 |---|---|
@@ -153,6 +154,7 @@ The table lists the main ones. Some need a plan or a module: posting to X, own s
 | Feed | `list_feed_items`, `list_feed_approvals`, `preview_link`, `clip_to_feed`, `get_feed_item`, `approve_feed_item`, `dismiss_feed_item`, `restore_feed_item`, `pin_feed_item`, `unpin_feed_item`, `get_feed_settings`, `update_feed_settings` |
 | Posting windows | `list_posting_windows`, `create_posting_window`, `update_posting_window`, `delete_posting_window`, `update_posting_settings`, `list_posting_slots`, `get_next_posting_slot` |
 | Automations | `list_automations`, `get_automation`, `create_automation`, `update_automation`, `enable_automation`, `disable_automation`, `test_automation`, `list_automation_runs`, `delete_automation`, `rotate_automation_secret`, `approve_draft` |
+| Comment to DM | `list_comment_campaigns`, `get_comment_campaign`, `create_comment_campaign`, `update_comment_campaign`, `enable_comment_campaign`, `disable_comment_campaign`, `delete_comment_campaign`, `list_comment_campaign_contacts`, `list_comment_campaign_posts` |
 | Agents | `start_agent_run`, `get_agent_run`, `list_agent_runs` |
 | Goals | `list_my_goals`, `create_my_goal`, `update_my_goal`, `delete_my_goal`, `get_my_streak`, `get_my_next_actions` |
 | Mentions | `search_mentions`, `search_bluesky_mentions`, `create_mention`, `get_mentions` |
