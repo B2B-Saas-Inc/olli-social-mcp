@@ -4,10 +4,16 @@
  * name or address is changed here and nowhere else.
  */
 
+import { readFileSync } from 'node:fs'
+
+// The listing version follows the server's package version, so a release
+// cannot leave the gallery packages describing an older build.
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+
 export const LISTING = {
   slug: 'olli-social',
   name: 'Olli Social',
-  version: '0.5.1',
+  version,
   developer: 'Olli Social',
   license: 'MIT',
 
