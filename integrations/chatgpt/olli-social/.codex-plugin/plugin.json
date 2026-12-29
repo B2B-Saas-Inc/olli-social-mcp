@@ -1,6 +1,6 @@
 {
   "name": "olli-social",
-  "version": "0.5.1",
+  "version": "0.6.1",
   "description": "Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant.",
   "author": {
     "name": "Olli Social",
@@ -98,7 +98,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release. Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant."
+        "release_notes": "First release (version 0.6.1). Write, schedule and publish social posts, run campaigns, and set up your team in Olli Social, from your assistant."
       }
     }
   }

@@ -250,7 +250,7 @@ write(join(chatgpt, '.codex-plugin', 'plugin.json'), {
         commerce: false,
         commerce_description: 'This plugin does not sell products or process payments.',
       },
-      publication: { release_notes: `First release. ${LISTING.oneLiner}` },
+      publication: { release_notes: `First release (version ${LISTING.version}). ${LISTING.oneLiner}` },
     },
   },
 })
@@ -298,7 +298,7 @@ write(join(chatgpt, 'chatgpt-app-submission.json'), {
     support_url: urls.supportPage,
     privacy_policy_url: urls.privacy,
     terms_of_service_url: urls.terms,
-    release_notes: `First release. ${LISTING.oneLiner}`,
+    release_notes: `First release (version ${LISTING.version}). ${LISTING.oneLiner}`,
   },
   tools: tools.map((tool) => ({
     name: tool.name,
